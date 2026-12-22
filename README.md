@@ -1,18 +1,18 @@
 # Psiah Física — Ensino Médio
 
-Portal estático da Psiah para publicar materiais didáticos em PDF, organizado por **série → matéria → conteúdo**. Cada conteúdo tem duas áreas: conteúdo teórico (apostilas, resumos etc.) e listas de exercícios. A identidade visual usa a logomarca e a mascote oficiais fornecidas pela responsável pelo projeto, com preto e rose gold.
+Portal estático da Psiah para publicar materiais didáticos em PDF, organizado por **ano → matéria → conteúdo**. Cada conteúdo tem duas áreas: conteúdo teórico (apostilas, resumos etc.) e listas de exercícios. A identidade visual usa a logomarca e a mascote oficiais fornecidas pela responsável pelo projeto, com preto e rose gold.
 
 ## Navegação
 
-- 1ª série: Introdução à Física, Cinemática, Dinâmica, Trabalho e Energia, Gravitação e Hidrostática.
-- 2ª série: Termologia, Termodinâmica, Óptica e Ondulatória.
-- 3ª série: Eletrostática, Eletrodinâmica, Eletromagnetismo e Física Moderna.
+- 1º Ano: Introdução à Física, Cinemática, Dinâmica, Trabalho e Energia, Gravitação e Hidrostática.
+- 2º Ano: Termologia, Termodinâmica, Óptica e Ondulatória.
+- 3º Ano: Eletrostática, Eletrodinâmica, Eletromagnetismo e Física Moderna.
 
 A organização inicial é uma sugestão editável, não uma grade curricular oficial. Pode ser ajustada em `catalogo.js`.
 
 ## Como adicionar um PDF
 
-1. Abra a pasta `materiais` e entre na série, matéria e conteúdo desejados.
+1. Abra a pasta `materiais` e selecione o ano, a matéria e o conteúdo desejados.
 2. Escolha a pasta `conteudo` (apostilas e resumos) ou `exercicios` (listas de questões).
 3. Adicione o PDF com um nome reconhecível, como `Resumo - Movimento Uniforme.pdf`.
 4. Faça o commit/push na branch `main`. A automação atualiza o índice e publica o portal; não é necessário editar os links manualmente.
@@ -26,9 +26,9 @@ materiais/1-ano/cinematica/movimento-uniforme/exercicios/Lista 01 - Movimento Un
 
 Os nomes de arquivos aparecem no portal sem a extensão `.pdf`. Use apenas materiais que você tem autorização para publicar, pois o site e seus PDFs serão públicos.
 
-## Como alterar séries, matérias e conteúdos
+## Como alterar anos, matérias e conteúdos
 
-Edite `catalogo.js`. Mantenha cada `id` único dentro de sua respectiva série/matéria, sem acentos, espaços ou barras. Cada conteúdo é representado por `[id, título]`. O ID corresponde exatamente à pasta dos PDFs. Depois de editar o catálogo, execute `node scripts/preparar_pastas.cjs` para criar as novas pastas. Se alterar um ID já utilizado, mova os PDFs existentes para o novo caminho.
+Edite `catalogo.js`. Mantenha cada `id` único dentro do ano ou da matéria correspondente, sem acentos, espaços ou barras. Cada conteúdo é representado por `[id, título]`. O ID corresponde exatamente à pasta dos PDFs. Depois de editar o catálogo, execute `node scripts/preparar_pastas.cjs` para criar as novas pastas. Se alterar um ID já utilizado, mova os PDFs existentes para o novo caminho.
 
 ## Prévia local
 

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const page = document.getElementById('page');
-  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([123])[⁰°](?=\s*ano\b)/g,'$1º');
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const formatCount = (n,one,many) => `${n} ${n === 1 ? one : many}`;
   const url = (...ids) => '#/' + ids.map(encodeURIComponent).join('/');
@@ -15,11 +15,11 @@
   const section = (title,desc='') => `<div class="section-heading"><div><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div></div>`;
   const head = (ano,title,desc,yearBadge=false) => `<div class="page-head ${yearClass(ano)}">${yearBadge?`<span class="year-number" aria-hidden="true">${esc(ano.numero)}</span>`:''}<div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></div>`;
   const home = () => `<section class="hero psiah-hero"><div class="hero-copy"><div class="hero-kicker">✦ &nbsp; Física • Ensino Médio</div><h1>Desvende o universo da Física com a <img class="hero-wordmark" src="assets/psiah-logo-transparente.png" alt="Psiah" width="1672" height="941"></h1><p>Estude a teoria, aplique os conceitos e aprofunde seus conhecimentos. Conheça nossos planos de ensino, materiais didáticos e listas de exercícios.</p>${searchForm()}</div><div class="mascot-wrap"><img class="mascot" src="assets/psiah-mascote-transparente.png" alt="Psiah, mascote da Física, segurando seu livro e um átomo" width="1031" height="1526" fetchpriority="high"></div></section>
-    ${section('Escolha sua série','Materiais organizados por matéria e conteúdo.')}
+    ${section('Escolha seu ano','Materiais organizados por matéria e conteúdo.')}
     <div class="year-grid">${CATALOGO.map(ano=>`<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><span class="year-number">${esc(ano.numero)}</span><h3>${esc(ano.titulo)} do Ensino Médio</h3><p>${esc(ano.descricao)}</p><div class="card-foot"><span>${formatCount(ano.materias.length,'matéria','matérias')} · ${formatCount(yearCount(ano),'PDF','PDFs')}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`).join('')}</div>`;
   const year = ano => `${crumb([[ano.titulo,url(ano.id)]])}${head(ano,`${ano.titulo} do Ensino Médio`,ano.descricao,true)}${section('Matérias','Selecione uma matéria para acessar os conteúdos.')}<div class="subject-grid">${ano.materias.map(mat=>`<a href="${url(ano.id,mat.id)}" class="subject-card ${yearClass(ano)}"><h3>${esc(mat.titulo)}</h3><p>${esc(mat.descricao)}</p><div class="card-foot"><span>${formatCount(mat.conteudos.length,'conteúdo','conteúdos')} · ${formatCount(matterCount(ano,mat),'PDF','PDFs')}</span><span class="circle-arrow" aria-hidden="true">→</span></div></a>`).join('')}</div>`;
   const topicLink = (ano,mat,top,desc) => `<a class="topic ${yearClass(ano)}" href="${url(ano.id,mat.id,top[0])}"><span class="topic-icon" aria-hidden="true"></span><div class="topic-text"><h3>${esc(top[1])}</h3><p>${esc(desc || formatCount(topicCount(ano,mat,top),'PDF disponível','PDFs disponíveis'))}</p></div><span class="topic-arrow" aria-hidden="true">→</span></a>`;
-  const matter = (ano,mat) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)]])}${head(ano,mat.titulo,mat.descricao)}${section('Conteúdos','Escolha o assunto que deseja estudar.')}<div class="list">${mat.conteudos.map(t=>topicLink(ano,mat,t)).join('')}</div><a class="back-link" href="${url(ano.id)}">← Voltar para ${esc(ano.titulo)}</a>`;
+  const matter = (ano,mat) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)]])}${head(ano,mat.titulo,mat.descricao)}${section('Conteúdos','Escolha o assunto que deseja estudar.')}<div class="list">${mat.conteudos.map(t=>topicLink(ano,mat,t)).join('')}</div><a class="back-link" href="${url(ano.id)}">← Voltar para o ${esc(ano.titulo)}</a>`;
   function panel(title,desc,files){
     return `<section class="download-panel"><h2>${esc(title)}</h2><p class="panel-desc">${esc(desc)}</p>${files.length?files.map(file=>`<div class="pdf-item"><span class="pdf-badge">PDF</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions"><a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF ↗</a><a href="${esc(file.url)}" download>Baixar ↓</a></div></div></div>`).join(''):'<p class="empty">Nenhum PDF disponível neste momento.</p>'}</section>`;
   }
@@ -32,9 +32,9 @@
       const haystack=normalize([ano.titulo,mat.titulo,top[1],...fileTitles].join(' '));
       if(words.length&&words.every(w=>haystack.includes(w)))matches.push(topicLink(ano,mat,top,`${ano.titulo} · ${mat.titulo} · ${formatCount(topicCount(ano,mat,top),'PDF','PDFs')}`));
     }
-    return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Encontre materiais por série, matéria, assunto ou nome do PDF.</p></div></div><div class="section-heading"><h2>Buscar</h2></div>${searchForm(q,true)}${q?`<p class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente outras palavras.</p>'}</div>`:''}`;
+    return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Encontre materiais por ano, matéria, assunto ou nome do PDF.</p></div></div><div class="section-heading"><h2>Buscar</h2></div>${searchForm(q,true)}${q?`<p class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente outras palavras.</p>'}</div>`:''}`;
   }
-  const notFound = () => `<section class="not-found"><h1>Página não encontrada</h1><p>Confira o endereço ou escolha uma série na página inicial.</p><a class="back-link" href="#/">← Voltar ao início</a></section>`;
+  const notFound = () => `<section class="not-found"><h1>Página não encontrada</h1><p>Confira o endereço ou escolha um ano na página inicial.</p><a class="back-link" href="#/">← Voltar ao início</a></section>`;
   function render(){
     const hash=location.hash.replace(/^#\/?/,'');
     let [rawPath, rawQuery='']=hash.split('?');

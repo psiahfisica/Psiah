@@ -1,6 +1,6 @@
-// Estrutura editável: série > matéria > conteúdo. Os IDs também são nomes de pastas.
+// Estrutura editável: ano > matéria > conteúdo. Os IDs também são nomes de pastas.
 const CATALOGO = [
-  { id: '1-ano', titulo: '1ª série', numero: '1ª', descricao: 'Movimento, forças, energia e fluidos.', materias: [
+  { id: '1-ano', titulo: '1º Ano', numero: '1º', descricao: 'Movimento, forças, energia e fluidos.', materias: [
     { id: 'introducao-a-fisica', titulo: 'Introdução à Física', descricao: 'Grandezas, unidades, medidas e representação de dados.', conteudos: [
       ['grandezas-e-unidades', 'Grandezas físicas e Sistema Internacional'], ['notacao-cientifica', 'Notação científica e ordem de grandeza'], ['vetores', 'Grandezas escalares e vetoriais'], ['graficos', 'Leitura e interpretação de gráficos'] ] },
     { id: 'cinematica', titulo: 'Cinemática', descricao: 'Estudo dos movimentos e suas representações.', conteudos: [
@@ -14,7 +14,7 @@ const CATALOGO = [
     { id: 'hidrostatica', titulo: 'Hidrostática', descricao: 'Propriedades e equilíbrio dos fluidos.', conteudos: [
       ['densidade-e-pressao', 'Densidade (ρ) e pressão'], ['teorema-de-stevin', 'Teorema de Stevin'], ['principio-de-pascal', 'Princípio de Pascal'], ['empuxo', 'Empuxo e princípio de Arquimedes'] ] },
   ] },
-  { id: '2-ano', titulo: '2ª série', numero: '2ª', descricao: 'Temperatura, calor, luz, ondas e fenômenos acústicos.', materias: [
+  { id: '2-ano', titulo: '2º Ano', numero: '2º', descricao: 'Temperatura, calor, luz, ondas e fenômenos acústicos.', materias: [
     { id: 'termologia', titulo: 'Termologia', descricao: 'Temperatura, expansão térmica e transferência de calor.', conteudos: [
       ['temperatura-e-escalas', 'Temperatura e escalas termométricas'], ['dilatacao-termica', 'Dilatação térmica'], ['calorimetria', 'Calorimetria'], ['mudancas-de-estado', 'Mudanças de estado físico'], ['propagacao-do-calor', 'Propagação do calor'] ] },
     { id: 'termodinamica', titulo: 'Termodinâmica', descricao: 'Comportamento dos gases e trocas de energia.', conteudos: [
@@ -24,7 +24,7 @@ const CATALOGO = [
     { id: 'ondulatoria', titulo: 'Ondulatória', descricao: 'Ondas, suas propriedades e o som.', conteudos: [
       ['conceitos-de-ondas', 'Conceitos e classificação das ondas'], ['velocidade-das-ondas', 'Velocidade, frequência e comprimento de onda'], ['fenomenos-ondulatorios', 'Fenômenos ondulatórios'], ['acustica', 'Acústica'], ['efeito-doppler', 'Efeito Doppler'] ] },
   ] },
-  { id: '3-ano', titulo: '3ª série', numero: '3ª', descricao: 'Eletricidade, magnetismo e física moderna.', materias: [
+  { id: '3-ano', titulo: '3º Ano', numero: '3º', descricao: 'Eletricidade, magnetismo e física moderna.', materias: [
     { id: 'eletrostatica', titulo: 'Eletrostática', descricao: 'Cargas elétricas, forças, campos e potenciais.', conteudos: [
       ['cargas-e-eletrizacao', 'Cargas elétricas e processos de eletrização'], ['lei-de-coulomb', 'Lei de Coulomb'], ['campo-eletrico', 'Campo elétrico'], ['potencial-eletrico', 'Potencial elétrico e diferença de potencial'], ['capacitores', 'Capacitores'] ] },
     { id: 'eletrodinamica', titulo: 'Eletrodinâmica', descricao: 'Corrente, resistência e circuitos elétricos.', conteudos: [
