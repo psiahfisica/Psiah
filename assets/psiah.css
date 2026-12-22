@@ -98,7 +98,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #f2c
 
 /* Assinatura visual original da Psiah no título da página inicial. */
 .hero h1 { font-size: clamp(2.6rem, 5.1vw, 4.05rem); }
-.hero h1 .hero-signature { display: flex; align-items: center; gap: .08em; white-space: nowrap; padding-bottom: 0; background: none; color: #f3bbab; -webkit-text-fill-color: #f3bbab; }
-.hero-signature .hero-wordmark { display: block; flex: 0 1 auto; width: 3.9em; max-width: 62%; height: auto; margin: -.36em 0 -.31em -.12em; mix-blend-mode: screen; }
+.psiah-hero .hero-copy { z-index: auto; }
+.hero h1 .hero-wordmark { display: inline-block; width: 3.65em; max-width: 62%; height: auto; vertical-align: middle; margin: -.42em 0 -.42em -.12em; mix-blend-mode: screen; }
 @media(max-width:850px) { .hero h1 { font-size: clamp(2.55rem, 6.1vw, 3.5rem); } }
 @media(max-width:560px) { .hero h1 { font-size: clamp(2.25rem, 9.6vw, 3.2rem); } }
