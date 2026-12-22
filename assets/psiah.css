@@ -18,7 +18,7 @@ body { background: radial-gradient(ellipse at 50% 10%, #211317 0, #0d090a 42%); 
 .topbar { background: #050405; border-bottom: 1px solid #382528; }
 .topbar-inner { height: 91px; gap: 22px; }
 .psiah-brand { gap: 12px; }
-.psiah-brand img { width: 144px; height: 78px; object-fit: contain; mix-blend-mode: screen; }
+.psiah-brand img { width: 144px; height: 78px; object-fit: contain; mix-blend-mode: normal; }
 .brand-subtitle { padding-left: 12px; border-left: 1px solid #4b3436; color: #f0bfae; font-size: .78rem; letter-spacing: .16em; font-weight: 700; }
 .brand-subtitle span { display: block; color: #c4aaa4; letter-spacing: .055em; font-size: .57rem; margin-top: 6px; }
 .top-nav a { color: #c7b5b1; }
@@ -28,14 +28,14 @@ body { background: radial-gradient(ellipse at 50% 10%, #211317 0, #0d090a 42%); 
 button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #f2c0aa; }
 .skip { background: #221519; color: var(--ink); }
 .main { padding-top: 30px; }
-.psiah-hero { min-height: 425px; background: radial-gradient(ellipse at 81% 54%, #35191e 0%, #130d10 35%, #050405 73%); border: 1px solid #694647; border-radius: 24px; padding: 45px 43px; box-shadow: 0 15px 50px #0007,inset 0 1px #f2c2ad22; }
+.psiah-hero { min-height: 425px; background: radial-gradient(ellipse at 81% 54%, #1b1214 0%, #0e0a0c 42%, #070506 76%); border: 1px solid #694647; border-radius: 24px; padding: 45px 43px; box-shadow: 0 15px 50px #0007,inset 0 1px #f2c2ad22; }
 .psiah-hero .hero-copy { max-width: 58%; }
 .hero-kicker { color: #eeb5a2; font-size: .75rem; letter-spacing: .15em; }
 .hero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.6rem,5.4vw,4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.065em; color: #fff3ee; }
 .hero h1 span { display: block; color: #f3bbab; background: linear-gradient(113deg,#fbd9c9 0%,#df9b88 50%,#f7c9b6 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 8px; }
 .hero p { color: #d4bfba; max-width: 490px; margin-top: 13px; }
 .mascot-wrap { position: absolute; top: 10px; bottom: 0; right: 26px; width: 39%; display: grid; place-items: end center; overflow: hidden; pointer-events: none; }
-.mascot { width: 100%; height: 100%; max-height: 425px; object-fit: contain; object-position: center bottom; mix-blend-mode: screen; filter: drop-shadow(0 0 18px #ce8c7526); }
+.mascot { width: 100%; height: 100%; max-height: 425px; object-fit: contain; object-position: center bottom; mix-blend-mode: normal; filter: drop-shadow(0 0 12px #ce8c7512); }
 .search-form { color: #d2b5ac; background: #211519; border-color: #70494b; box-shadow: none; margin-top: 23px; }
 .search-form input { color: #fff2ed; }
 .search-form input::placeholder { color: #bca29e; }
@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #f2c
   .top-nav { gap: 2px; }
   .top-nav a { padding: 10px 9px; }
   .main { padding-top: 16px; }
-  .psiah-hero { display: flex; flex-direction: column; align-items: stretch; padding: 25px 20px 0; border-radius: 18px; min-height: 0; background: radial-gradient(ellipse at 70% 78%,#321b21 0%,#090607 57%); }
+  .psiah-hero { display: flex; flex-direction: column; align-items: stretch; padding: 25px 20px 0; border-radius: 18px; min-height: 0; background: radial-gradient(ellipse at 70% 78%,#1b1215 0%,#090607 60%); }
   .psiah-hero .hero-copy { max-width: 100%; }
   .hero h1 { font-size: clamp(2.65rem,10.2vw,3.5rem); }
   .hero p { margin-top: 8px; font-size: .95rem; }
@@ -99,6 +99,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #f2c
 /* Assinatura visual original da Psiah no título da página inicial. */
 .hero h1 { font-size: clamp(2.6rem, 5.1vw, 4.05rem); }
 .psiah-hero .hero-copy { z-index: auto; }
-.hero h1 .hero-wordmark { display: inline-block; width: 3.65em; max-width: 62%; height: auto; vertical-align: middle; margin: -.42em 0 -.42em -.12em; mix-blend-mode: screen; }
+.hero h1 .hero-wordmark { display: inline-block; width: 3.65em; max-width: 62%; height: auto; vertical-align: middle; margin: -.42em 0 -.42em -.12em; mix-blend-mode: normal; }
 @media(max-width:850px) { .hero h1 { font-size: clamp(2.55rem, 6.1vw, 3.5rem); } }
 @media(max-width:560px) { .hero h1 { font-size: clamp(2.25rem, 9.6vw, 3.2rem); } }
