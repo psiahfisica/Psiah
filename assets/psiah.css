@@ -1,0 +1,97 @@
+/* Identidade visual Psiah: fundo preto, cobre rosado, rosa e champagne. */
+:root {
+  --bg: #0d090a;
+  --white: #1a1214;
+  --ink: #f9efeb;
+  --muted: #cbb8b3;
+  --line: #4b3436;
+  --navy: #f1c2ad;
+  --accent: #f1c2ad;
+  --blue: #f2bda9;
+  --green: #e7a2b5;
+  --purple: #e3c0a1;
+  --radius: 20px;
+  --shadow: 0 8px 32px #0004;
+  color-scheme: dark;
+}
+body { background: radial-gradient(ellipse at 50% 10%, #211317 0, #0d090a 42%); }
+.topbar { background: #050405; border-bottom: 1px solid #382528; }
+.topbar-inner { height: 91px; gap: 22px; }
+.psiah-brand { gap: 12px; }
+.psiah-brand img { width: 144px; height: 78px; object-fit: contain; mix-blend-mode: screen; }
+.brand-subtitle { padding-left: 12px; border-left: 1px solid #4b3436; color: #f0bfae; font-size: .78rem; letter-spacing: .16em; font-weight: 700; }
+.brand-subtitle span { display: block; color: #c4aaa4; letter-spacing: .055em; font-size: .57rem; margin-top: 6px; }
+.top-nav a { color: #c7b5b1; }
+.top-nav a:hover, .top-nav a[aria-current=page] { color: #ffd4c3; background: #2b1a1d; }
+.search-toggle { border-color: #644344; color: #f0bfae; background: #161012; }
+.search-toggle:hover { background: #322024; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline-color: #f2c0aa; }
+.skip { background: #221519; color: var(--ink); }
+.main { padding-top: 30px; }
+.psiah-hero { min-height: 425px; background: radial-gradient(ellipse at 81% 54%, #35191e 0%, #130d10 35%, #050405 73%); border: 1px solid #694647; border-radius: 24px; padding: 45px 43px; box-shadow: 0 15px 50px #0007,inset 0 1px #f2c2ad22; }
+.psiah-hero .hero-copy { max-width: 58%; }
+.hero-kicker { color: #eeb5a2; font-size: .75rem; letter-spacing: .15em; }
+.hero h1 { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2.6rem,5.4vw,4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -.065em; color: #fff3ee; }
+.hero h1 span { display: block; color: #f3bbab; background: linear-gradient(113deg,#fbd9c9 0%,#df9b88 50%,#f7c9b6 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 8px; }
+.hero p { color: #d4bfba; max-width: 490px; margin-top: 13px; }
+.mascot-wrap { position: absolute; top: 10px; bottom: 0; right: 26px; width: 39%; display: grid; place-items: end center; overflow: hidden; pointer-events: none; }
+.mascot { width: 100%; height: 100%; max-height: 425px; object-fit: contain; object-position: center bottom; mix-blend-mode: screen; filter: drop-shadow(0 0 18px #ce8c7526); }
+.search-form { color: #d2b5ac; background: #211519; border-color: #70494b; box-shadow: none; margin-top: 23px; }
+.search-form input { color: #fff2ed; }
+.search-form input::placeholder { color: #bca29e; }
+.search-form button { color: #260f14; background: linear-gradient(135deg,#f8d1bc,#d99d91); font-weight: 750; }
+.search-form button:hover { background: #f8d1bc; }
+.search-form:focus-within { border-color: #f4c1ad; box-shadow: 0 0 0 2px #f4c1ad29; }
+.search-standalone { margin: 0 0 30px; }
+.section-heading h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; font-size: 1.85rem; letter-spacing: -.03em; color: #ffebe3; }
+.section-heading p { color: #c8b4b0; }
+.year-1 { --year: #f1bda3; --soft: #39221f; }
+.year-2 { --year: #efa9be; --soft: #3c202c; }
+.year-3 { --year: #e7c4a1; --soft: #352820; }
+.year-card, .subject-card, .download-panel, .page-head, .not-found { border-color: #52373b; background: linear-gradient(150deg,#201619 0%,#160f12 90%); }
+.year-card:before { height: 3px; background: linear-gradient(90deg,var(--year),#9e655a); }
+.year-card:hover, .subject-card:hover { border-color: var(--year); box-shadow: 0 10px 25px #0006; background: linear-gradient(150deg,#2a1d21,#190f13); }
+.year-number { border: 1px solid color-mix(in srgb,var(--year) 40%,transparent); border-radius: 15px; font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.year-card h3 { font-size: 1.32rem; }
+.card-foot { border-top-color: #4b3436; }
+.circle-arrow { border-color: #634344; }
+.breadcrumbs { color: #c3ada7; }
+.crumb-sep { color: #8a635f; }
+.page-head { border-left-color: var(--year,var(--accent)); }
+.page-head h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+.topic { background: #1c1316; border-color: #4b3338; }
+.topic:hover { background: #2c1c21; border-color: var(--year,var(--accent)); }
+.topic-icon { border-color: var(--year,var(--accent)); background: var(--soft,#322025); }
+.empty { background: #1a1114; border-color: #6e4e50; color: #cbb7b3; }
+.pdf-badge { color: #f5c3ae; background: #49292a; border: 1px solid #6f4544; }
+.footer { background: #070506; border-top-color: #432c31; }
+.footer strong { color: #edbcaa; font-family: Georgia, 'Times New Roman', serif; font-size: 1.08rem; font-weight: 500; }
+.footer a, .back-link, .pdf-actions { color: #f3bcab; }
+@media(max-width:850px) {
+  .topbar-inner { height: auto; padding: 9px 0 12px; gap: 6px 15px; }
+  .psiah-brand img { width: 128px; height: 70px; }
+  .psiah-hero { min-height: 380px; padding: 31px 25px; }
+  .psiah-hero .hero-copy { max-width: 65%; }
+  .hero h1 { font-size: clamp(2.7rem,6.7vw,4rem); }
+  .mascot-wrap { right: 6px; width: 34%; }
+  .mascot { max-height: 338px; }
+}
+@media(max-width:560px) {
+  .topbar-inner { padding: 5px 0 9px; }
+  .psiah-brand img { width: 114px; height: 64px; }
+  .brand-subtitle { font-size: .65rem; padding-left: 9px; }
+  .brand-subtitle span { font-size: .52rem; }
+  .top-nav { gap: 2px; }
+  .top-nav a { padding: 10px 9px; }
+  .main { padding-top: 16px; }
+  .psiah-hero { display: flex; flex-direction: column; align-items: stretch; padding: 25px 20px 0; border-radius: 18px; min-height: 0; background: radial-gradient(ellipse at 70% 78%,#321b21 0%,#090607 57%); }
+  .psiah-hero .hero-copy { max-width: 100%; }
+  .hero h1 { font-size: clamp(2.65rem,10.2vw,3.5rem); }
+  .hero p { margin-top: 8px; font-size: .95rem; }
+  .mascot-wrap { position: relative; width: 100%; right: auto; top: auto; bottom: auto; height: 246px; margin-top: 10px; }
+  .mascot { height: 100%; width: auto; max-width: 95%; }
+  .search-form { min-height: 52px; margin-top: 18px; }
+  .search-standalone { margin: 0 0 22px; }
+  .section-heading h2 { font-size: 1.6rem; }
+  .year-card { min-height: 0; }
+}

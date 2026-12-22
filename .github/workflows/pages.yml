@@ -1,0 +1,41 @@
+name: Publicar portal de Física
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Atualizar índice de PDFs
+        run: python3 scripts/gerar_indice.py
+      - name: Preparar site
+        run: |
+          mkdir public
+          cp index.html catalogo.js arquivos.js public/
+          cp -R assets materiais public/
+          touch public/.nojekyll
+      - name: Enviar arquivos do site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
