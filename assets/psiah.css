@@ -1,9 +1,9 @@
 /* Psiah • identidade original: preto, branco rosado e ouro rosé metálico. */
 @font-face{font-family:'Playfair Display';src:url('PlayfairDisplay_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-:root{color-scheme:light;--bg:#f9efeb;--white:#fffaf7;--ink:#201a19;--muted:#655552;--line:#ca988b;--navy:#111010;--accent:#895348;--blue:#c99685;--green:#c99685;--purple:#c99685;--rose:#d9a89b;--rose-light:#f3cfc4;--metal:linear-gradient(135deg,#c58e80 0%,#f7d5cb 24%,#bc8171 51%,#eebcaf 75%,#f9ddd2 100%);--radius:12px;--shadow:0 5px 16px #9e625b26,0 2px 4px #201a1910;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background-color:var(--bg);background-image:url('ornamentos.svg');background-size:1000px 790px}
+:root{color-scheme:light;--bg:#fff9f3;--white:#fffaf7;--ink:#201a19;--muted:#655552;--line:#ca988b;--navy:#111010;--accent:#895348;--blue:#c99685;--green:#c99685;--purple:#c99685;--rose:#d9a89b;--rose-light:#f3cfc4;--metal:linear-gradient(135deg,#c58e80 0%,#f7d5cb 24%,#bc8171 51%,#eebcaf 75%,#f9ddd2 100%);--radius:12px;--shadow:0 5px 16px #9e625b26,0 2px 4px #201a1910;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background-color:var(--bg);background-image:url('ornamentos.svg?v=3'),linear-gradient(115deg,#fffaf5,#f9ede8);background-size:1000px 790px,100% 100%;background-repeat:repeat,no-repeat}
 .shell{width:min(1200px,calc(100% - 72px))}
-.topbar{background:#0b0a0a;border-bottom:2px solid #c28f83;box-shadow:0 3px 12px #694b4514;position:relative;z-index:2}
+.topbar{background:#000;border-bottom:2px solid #c28f83;box-shadow:0 3px 12px #694b4514;position:relative;z-index:2}
 .topbar-inner{width:100%;max-width:none;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:108px 52px;gap:0;min-height:0;height:auto;padding:0;justify-content:stretch;align-items:center}
 .brand.psiah-brand{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;align-self:center;white-space:nowrap}
 .psiah-brand img{display:block;width:164px;height:91px;object-fit:contain;filter:none;mix-blend-mode:normal;background:none}
@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b77e
 .pdf-item{border-color:#70534c}
 .pdf-badge{background:var(--metal);color:#231818;border:1px solid #dfb0a2}
 .pdf-actions{color:#f0c3b6}
-.footer{background:#0b0a0a;border-top:1.5px solid #c28f83;padding:20px 0;color:#eac0b3}
+.footer{background:#000;border-top:1.5px solid #c28f83;padding:20px 0;color:#eac0b3}
 .footer-brand{display:flex;align-items:center;gap:12px}
 .footer-brand img{display:block;width:110px;height:auto;background:none;filter:none}
 .footer-brand span,.footer a{color:#e8bfb3;margin:0}
@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b77e
 .mascot{max-height:355px}.year-grid,.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px){
-body{background-size:730px 577px}
+body{background-size:730px 577px,100% 100%}
 .shell{width:calc(100% - 36px)}.topbar-inner{width:100%;grid-template-rows:112px 51px}.brand.psiah-brand{gap:0}.psiah-brand img{width:167px;height:94px}.brand-subtitle{font-size:.60rem;margin-top:-5px}
 .search-toggle{margin-right:18px;width:40px;height:40px}
 .top-nav{gap:3px;padding:0 9px;justify-content:space-evenly;overflow:visible}.top-nav a{font-size:.82rem;padding:9px 10px}
@@ -88,36 +88,20 @@ body{background-size:730px 577px}
 }
 @media(max-width:350px){.hero h1{font-size:1.95rem}.hero-wordmark{width:3em}.top-nav a{padding:8px;font-size:.77rem}.search-form input{font-size:.79rem}}
 
-/* Preto puro em todo o portal. Arte original, sem edição, com contraste em ouro rosé. */
-:root{--bg:#000;--ink:#fff6f3;--muted:#f0e6e2;--accent:#e7b4a6;--line:#d3a094;--shadow:0 4px 18px #d1a29220,0 0 6px #d3a09418}
-html,body{background-color:#000;color:var(--ink)}
-body{background-image:url('ornamentos.svg?v=2');background-size:1000px 790px;background-repeat:repeat}
-.topbar,.footer{background:#000;border-color:#d5a196}
-.topbar{box-shadow:0 3px 12px #d1a29214}
-.main:focus{outline:none}
-.hero,.psiah-hero{background:transparent;box-shadow:none}
-.hero h1{color:#fff8f4}
-.hero p{color:#f6eeeb}
-.psiah-brand img,.hero-wordmark,.footer-brand img,.mascot{filter:none!important;mix-blend-mode:normal!important;background:#000;border:0;box-shadow:none}
-.mascot-wrap{position:relative;isolation:isolate}
-.mascot-wrap::before{content:"";position:absolute;inset:8px 8px;background:#000;box-shadow:0 0 22px 18px #000;z-index:-1;pointer-events:none}
-.mascot{position:relative;z-index:1}
-.hero-wordmark{box-shadow:0 0 10px 3px #000}
-.search-form,.psiah-hero .search-form{background:#090909;border:1.5px solid #dcaa9e;box-shadow:0 3px 15px #ca968a32}
-.search-form input{color:#fff}
-.search-form input::placeholder{color:#ede6e1}
-.section-heading h2{color:#fff7f3}
-.section-heading p{color:#ede5e2}
-.year-card,.subject-card,.page-head,.download-panel,.topic,.not-found{background:#080808;border:1.5px solid #e1aca0;color:#fff;box-shadow:0 0 13px #daaa9c25,0 2px 6px #000}
-.year-card:before{height:3px;background:var(--metal)}
-.subject-card{border-top:2px solid #e6b4a8}
-.year-card h3,.subject-card h3,.topic h3,.page-head h1,.download-panel h2{color:#fff}
-.year-card p,.subject-card p,.page-head p,.download-panel .panel-desc,.topic p,.not-found p{color:#f5eeeb}
-.card-foot{border-top-color:#76554b;color:#f0c6b9}
-.year-card:hover,.subject-card:hover,.topic:hover{background:#171212;border-color:#f2c3b6;box-shadow:0 0 19px #e5a99a45}
-.breadcrumbs,.results-label,.back-link,.pdf-actions{color:#f1c5b7}
-.breadcrumbs [aria-current]{color:#fff}
-.crumb-sep{color:#d1a091}
-.empty{background:#110e0e;border-color:#c28f81;color:#f0dfd9}
-.footer a,.footer-brand span{color:#eac1b4}
-@media(max-width:600px){body{background-size:730px 577px}.mascot-wrap::before{inset:8px 15px;box-shadow:0 0 20px 12px #000}}
+
+/* O fundo preto da arte original permanece intacto; somente a margem
+   externa do painel recebe uma transição suave para o fundo claro. */
+.main:focus {outline:none}
+.psiah-brand img,.footer-brand img{background:#000;filter:none;mix-blend-mode:normal}
+.hero-wordmark{background:transparent;filter:none;mix-blend-mode:normal;box-shadow:none}
+.mascot-wrap {width:100%;max-width:500px;justify-self:center;min-width:0;padding:0;isolation:isolate;position:relative}
+.mascot-wrap::before {content:"";position:absolute;inset:12%;border-radius:36%;background:#d7a59830;filter:blur(24px);pointer-events:none;z-index:-1}
+.mascot-art {--fade:15px;width:100%;padding:23px;background:#000;border-radius:34px;display:grid;place-items:center;
+  mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent),linear-gradient(to bottom,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+  mask-composite:intersect;-webkit-mask-composite:source-in}
+.mascot-art .mascot{width:100%;height:auto;max-width:450px;max-height:450px;object-fit:contain;background:#000;filter:none!important;mix-blend-mode:normal!important;display:block}
+.psiah-hero{padding:28px 0 12px;gap:32px}
+.year-card,.subject-card,.page-head,.download-panel,.topic,.not-found{background:#100f0f;border-color:#d4a094;color:#fff9f6}
+.year-card p,.subject-card p,.page-head p,.download-panel .panel-desc,.topic p{color:#f2e7e2}
+@media(max-width:850px){.mascot-wrap{max-width:410px}.mascot-art{padding:19px;--fade:12px}.psiah-hero{gap:17px;padding:25px 0 10px}}
+@media(max-width:600px){.mascot-wrap{max-width:375px}.mascot-art{padding:18px;--fade:11px;border-radius:29px}.mascot-art .mascot{max-height:355px}.psiah-hero{grid-template-columns:1fr;gap:16px;padding:24px 0 6px}}

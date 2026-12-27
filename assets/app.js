@@ -16,11 +16,11 @@
   const head = (ano,title,desc,yearBadge=false) => `<div class="page-head ${yearClass(ano)}">${yearBadge?`<span class="year-number" aria-hidden="true">${esc(ano.numero)}</span>`:''}<div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></div>`;
   const home = () => `<section class="hero psiah-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Desvende o universo da Física <span class="hero-signature">com a <img class="hero-wordmark" src="assets/psiah-logo-original.webp" alt="Psiah" width="1600" height="900"></span></h1>
+        <h1 id="hero-title">Desvende o universo da Física <span class="hero-signature">com a <img class="hero-wordmark" src="assets/psiah-logo-oficial.webp" alt="Psiah" width="1050" height="591"></span></h1>
         <p>Estude a teoria, aplique os conceitos e aprofunde seus conhecimentos. Acesse nossos planos de aula, materiais didáticos, listas de exercícios, testes e avaliações.</p>
         ${searchForm()}
       </div>
-      <div class="mascot-wrap"><img class="mascot" src="assets/psiah-mascote-original.webp" alt="Mascote da Psiah, com um livro de Física e um átomo na mão" width="1224" height="1285" fetchpriority="high"></div>
+      <div class="mascot-wrap"><div class="mascot-art"><img class="mascot" src="assets/psiah-mascote-original.webp" alt="Mascote da Psiah, com um livro de Física e um átomo na mão" width="1224" height="1285" fetchpriority="high"></div></div>
     </section>
     ${section('Escolha seu ano','Materiais organizados por matéria e conteúdo.')}
     <div class="year-grid">${CATALOGO.map(ano=>`<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><div class="year-card-top"><h3>${esc(ano.titulo)} do Ensino Médio</h3><span class="circle-arrow" aria-hidden="true">→</span></div><p>${esc(ano.descricao)}</p><div class="card-foot"><span>${formatCount(ano.materias.length,'matéria','matérias')} · ${formatCount(yearCount(ano),'PDF','PDFs')}</span></div></a>`).join('')}</div>`;
