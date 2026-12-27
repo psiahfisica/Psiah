@@ -15,7 +15,7 @@
   const section = (title,desc='') => `<div class="section-heading"><div><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div></div>`;
   const head = (ano,title,desc,yearBadge=false) => `<div class="page-head ${yearClass(ano)}">${yearBadge?`<span class="year-number" aria-hidden="true">${esc(ano.numero)}</span>`:''}<div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></div>`;
   const home = () => `<section class="hero psiah-hero" aria-labelledby="hero-title">
-      <div class="hero-ornaments" aria-hidden="true"><span class="ornament ornament-atom atom-a"><i></i></span><span class="ornament ornament-star star-a"></span><span class="ornament ornament-star star-b"></span><span class="ornament ornament-equation equation-a">E = mc²</span><span class="ornament ornament-wave wave-a"><i></i><i></i><i></i></span></div>
+      <div class="hero-ornaments" aria-hidden="true"><span class="ornament ornament-atom atom-a"><i></i></span><span class="ornament ornament-star star-a"></span><span class="ornament ornament-star star-b"></span><span class="ornament ornament-atom atom-b"><i></i></span><span class="ornament ornament-atom atom-c"><i></i></span><span class="ornament ornament-star star-c"></span></div>
       <div class="hero-copy">
         <h1 id="hero-title">Desvende o universo da Física <span class="hero-signature">com a <img class="hero-wordmark" src="assets/psiah-logo-transparente.png" alt="Psiah" width="1672" height="941"></span></h1>
         <p>Estude a teoria, aplique os conceitos e aprofunde seus conhecimentos. Acesse nossos planos de aula, materiais didáticos, listas de exercícios, testes e avaliações.</p>
