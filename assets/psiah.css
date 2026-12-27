@@ -89,19 +89,54 @@ body{background-size:730px 577px,100% 100%}
 @media(max-width:350px){.hero h1{font-size:1.95rem}.hero-wordmark{width:3em}.top-nav a{padding:8px;font-size:.77rem}.search-form input{font-size:.79rem}}
 
 
-/* O fundo preto da arte original permanece intacto; somente a margem
-   externa do painel recebe uma transição suave para o fundo claro. */
-.main:focus {outline:none}
-.psiah-brand img,.footer-brand img{background:#000;filter:none;mix-blend-mode:normal}
+
+/* Retoma o formato inicial: um painel horizontal preto, arredondado, sobre fundo claro. */
+.shell{width:min(1500px,calc(100% - 10vw))}
+.main:focus{outline:none}
+.main:has(.psiah-hero){padding-top:30px}
+.psiah-hero,.hero.psiah-hero{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;
+  gap:clamp(24px,3.8vw,60px);padding:clamp(32px,3.8vw,60px);
+  min-height:clamp(460px,37vw,600px);overflow:hidden;isolation:isolate;
+  background:#000;border:1px solid #bd8c7d;border-radius:23px;box-shadow:0 10px 26px #906d5f1a;
+}
+.psiah-hero .hero-copy{position:relative;max-width:740px;min-width:0}
+.hero h1{font-size:clamp(2.45rem,4.2vw,4.1rem);max-width:750px;color:#fff8f4;line-height:1.12}
+.hero p{color:#f0dfd8;font-size:clamp(.98rem,1.18vw,1.14rem);max-width:690px;line-height:1.72;margin-top:23px}
 .hero-wordmark{background:transparent;filter:none;mix-blend-mode:normal;box-shadow:none}
-.mascot-wrap {width:100%;max-width:500px;justify-self:center;min-width:0;padding:0;isolation:isolate;position:relative}
-.mascot-wrap::before {content:"";position:absolute;inset:12%;border-radius:36%;background:#d7a59830;filter:blur(24px);pointer-events:none;z-index:-1}
-.mascot-art {--fade:15px;width:100%;padding:23px;background:#000;border-radius:34px;display:grid;place-items:center;
-  mask-image:linear-gradient(to right,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent),linear-gradient(to bottom,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
-  mask-composite:intersect;-webkit-mask-composite:source-in}
-.mascot-art .mascot{width:100%;height:auto;max-width:450px;max-height:450px;object-fit:contain;background:#000;filter:none!important;mix-blend-mode:normal!important;display:block}
-.psiah-hero{padding:28px 0 12px;gap:32px}
-.year-card,.subject-card,.page-head,.download-panel,.topic,.not-found{background:#100f0f;border-color:#d4a094;color:#fff9f6}
-.year-card p,.subject-card p,.page-head p,.download-panel .panel-desc,.topic p{color:#f2e7e2}
-@media(max-width:850px){.mascot-wrap{max-width:410px}.mascot-art{padding:19px;--fade:12px}.psiah-hero{gap:17px;padding:25px 0 10px}}
-@media(max-width:600px){.mascot-wrap{max-width:375px}.mascot-art{padding:18px;--fade:11px;border-radius:29px}.mascot-art .mascot{max-height:355px}.psiah-hero{grid-template-columns:1fr;gap:16px;padding:24px 0 6px}}
+.psiah-hero .search-form{
+  background:#171313;border-color:#ba9386;color:#e6b5a6;
+  max-width:660px;min-height:64px;margin-top:29px;box-shadow:none
+}
+.psiah-hero .search-form input{color:#fff1eb}.psiah-hero .search-form input::placeholder{color:#e7cfc5}
+.mascot-wrap{justify-self:center;width:100%;display:grid;place-items:center;background:#000;max-width:540px;padding:0;margin:0}
+.mascot-art{width:100%;background:#000;display:grid;place-items:center;padding:0;mask-image:none;filter:none;box-shadow:none;border:0}
+.mascot-art .mascot{width:100%;max-width:525px;max-height:505px;height:auto;object-fit:contain;background:#000;filter:none!important;mix-blend-mode:normal!important}
+.psiah-brand img,.footer-brand img{background:#000;filter:none;mix-blend-mode:normal}
+@media(min-width:851px){
+  .topbar-inner{width:min(1500px,calc(100% - 10vw));min-height:88px;height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0}
+  .brand.psiah-brand{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px}
+  .psiah-brand img{width:153px;height:86px}
+  .brand-subtitle{font-size:.72rem;letter-spacing:.07em;text-transform:none;max-width:115px;white-space:normal;line-height:1.5;padding-left:12px;border-left:1px solid #9c7265;margin:0}
+  .top-nav{margin-left:auto;gap:8px;border:0;align-self:center;padding:0;overflow:visible}
+  .search-toggle{margin:0;flex:none}
+}
+@media(max-width:850px){
+  .shell{width:calc(100% - 44px)}
+  .topbar-inner{width:100%}
+  .main:has(.psiah-hero){padding-top:23px}
+  .psiah-hero,.hero.psiah-hero{gap:20px;padding:29px 25px;min-height:375px;border-radius:18px}
+  .hero h1{font-size:clamp(2.1rem,4.65vw,3.2rem)}
+  .hero p{font-size:.98rem;margin-top:17px}
+  .mascot-art .mascot{max-height:385px}
+}
+@media(max-width:600px){
+  .shell{width:calc(100% - 32px)}.topbar-inner{width:100%}.main:has(.psiah-hero){padding-top:17px}
+  .psiah-hero,.hero.psiah-hero{grid-template-columns:1fr;min-height:0;gap:18px;padding:24px 18px 20px;border-radius:17px}
+  .hero h1{font-size:clamp(1.95rem,7.5vw,2.65rem);line-height:1.16}
+  .hero-wordmark{width:3.2em}
+  .hero p{font-size:.93rem;margin-top:15px;line-height:1.66}
+  .psiah-hero .search-form{min-height:52px;margin-top:20px;gap:5px;padding:5px 6px 5px 12px}
+  .mascot-wrap{max-width:360px}.mascot-art .mascot{max-height:355px}
+}
+@media(max-width:350px){.hero h1{font-size:1.85rem}.hero-wordmark{width:2.9em}}
