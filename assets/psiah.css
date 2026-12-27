@@ -248,3 +248,21 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .psiah-hero{position:relative}
 .hero-copy{position:relative;z-index:1}
 @media(max-width:600px){.hero-ornaments .atom-b,.hero-ornaments .atom-c{opacity:.16}.mascot-wrap{max-width:360px;margin:auto;width:100%}}
+
+/* Preto e rosé claro, com contraste nas áreas de estudo. */
+:root{--bg:#151313;--ink:#292424;--line:#d4a99c;--muted:#63514e}
+body{background:#151313}
+.psiah-hero,.psiah-hero.hero{background:linear-gradient(115deg,#100e0e,#211a1a);border-bottom:1px solid #b78273}
+.hero h1{color:#f7e4df}.hero p{color:#efd6ce}
+.hero-wordmark,.mascot-wrap,.psiah-brand img{background:transparent;filter:none}
+.mascot-wrap{padding:0}
+.section-heading h2{color:#f6d0c3}.section-heading p,.breadcrumbs,.breadcrumbs a,.results-label,.back-link{color:#f2c9bc}
+.footer{background:#100e0e;border-color:#a77568}.footer a,.footer-brand span{color:#f3d1c5}.footer-brand img{filter:none}
+.ornament{color:#eab5a4;opacity:.46}
+.catalog-ornaments{position:fixed}
+.year-card,.subject-card,.download-panel,.page-head,.topic,.not-found{background:#fff7f4;border-color:#d6a89a}
+.year-card:hover,.subject-card:hover,.topic:hover{background:#fff}
+.hero-ornaments .atom-a{display:block;opacity:.25}
+.catalog-ornaments .atom-b{left:2%;top:45%;bottom:auto}
+.catalog-ornaments .atom-c{right:2%;top:72%;bottom:auto}
+.catalog-ornaments .star-c{right:7%;top:36%;bottom:auto}
