@@ -1,268 +1,89 @@
-/* Psiah: branco, ouro rosé metálico e contraste acolhedor. */
-@font-face { font-family: 'Playfair Display'; src: url('PlayfairDisplay_400Regular.ttf') format('truetype'); font-style: normal; font-weight: 400; font-display: swap; }
-:root {
-  color-scheme: light;
-  --bg: #f4eeec;
-  --white: #ffffff;
-  --ink: #242424;
-  --muted: #5b5757;
-  --line: #dcc0b7;
-  --navy: #191919;
-  --accent: #8f574b;
-  --blue: #292929;
-  --green: #292929;
-  --purple: #292929;
-  --metal: linear-gradient(112deg,#f3cfc3 0%,#c98f7e 38%,#edb9a9 64%,#f4d1c5 100%);
-  --rose-gold: #c08a79;
-  --rose-pale: #f5e2db;
-  --black: #111111;
-  --radius: 13px;
-  --shadow: 0 5px 18px #966b5714, 0 2px 5px #61473d0b;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+/* Psiah • identidade original: preto, branco rosado e ouro rosé metálico. */
+@font-face{font-family:'Playfair Display';src:url('PlayfairDisplay_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+:root{color-scheme:light;--bg:#f9efeb;--white:#fffaf7;--ink:#201a19;--muted:#655552;--line:#ca988b;--navy:#111010;--accent:#895348;--blue:#c99685;--green:#c99685;--purple:#c99685;--rose:#d9a89b;--rose-light:#f3cfc4;--metal:linear-gradient(135deg,#c58e80 0%,#f7d5cb 24%,#bc8171 51%,#eebcaf 75%,#f9ddd2 100%);--radius:12px;--shadow:0 5px 16px #9e625b26,0 2px 4px #201a1910;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background-color:var(--bg);background-image:url('ornamentos.svg'),linear-gradient(115deg,#fffaf6b0,#f7e6e0a0);background-size:1000px 790px,100% 100%}
+.shell{width:min(1200px,calc(100% - 72px))}
+.topbar{background:#0b0a0a;border-bottom:2px solid #c28f83;box-shadow:0 3px 12px #694b4514;position:relative;z-index:2}
+.topbar-inner{width:100%;max-width:none;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:108px 52px;gap:0;min-height:0;height:auto;padding:0;justify-content:stretch;align-items:center}
+.brand.psiah-brand{grid-column:2;grid-row:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;align-self:center;white-space:nowrap}
+.psiah-brand img{display:block;width:164px;height:91px;object-fit:contain;filter:none;mix-blend-mode:normal;background:none}
+.brand-subtitle{color:#edbfb1;font-size:.61rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.15;margin-top:-6px;font-weight:550;border:0;padding:0}
+.top-nav{grid-column:1/-1;grid-row:2;display:flex;justify-content:center;align-items:center;gap:20px;align-self:stretch;border-top:1px solid #976c61;margin:0;padding:0 20px}
+.top-nav a{flex:none;text-align:center;color:#eec6bc;font-size:.93rem;font-weight:600;padding:9px 18px;border:1px solid transparent;border-radius:7px;white-space:nowrap}
+.top-nav a:hover{background:#28201f;color:#ffe5db;border-color:#865d52}
+.top-nav a[aria-current=page]{color:#1b1515;background:var(--metal);border-color:#efbcb1;box-shadow:0 0 11px #dba79c60,inset 0 1px #fff0e7}
+.search-toggle{grid-row:1;grid-column:3;justify-self:end;margin-right:max(30px,calc((100vw - 1200px)/2));color:#e8b8a9;border:1.5px solid #d9a194;border-radius:50%;background:transparent;width:44px;height:44px}
+.search-toggle:hover{background:#281c1b;color:#f8d7ca}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b77e70;outline-offset:4px}
+.skip{background:#fff;color:#171313}
+.main{padding:32px 0 74px;position:relative}
+.main:has(.psiah-hero){padding-top:0}
+.psiah-hero{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:26px;align-items:center;background:transparent;border:0;border-radius:0;min-height:495px;padding:30px 0 14px;box-shadow:none;isolation:auto;overflow:visible}
+.psiah-hero .hero-copy{max-width:650px;min-width:0;z-index:1;position:relative}
+.hero h1{font-family:'Playfair Display',Georgia,'Times New Roman',serif;font-size:clamp(2.45rem,4.15vw,3.8rem);font-weight:400;line-height:1.13;letter-spacing:-.04em;color:#171313;max-width:655px}
+.hero-signature{white-space:nowrap}
+.hero-wordmark{width:3.85em;height:auto;vertical-align:middle;display:inline-block;margin:-.25em -.14em -.29em -.09em;filter:none;background:none}
+.hero p{color:#382c2a;font-size:1.02rem;line-height:1.75;max-width:565px;margin-top:21px}
+.mascot-wrap{display:flex;align-items:center;justify-content:center;min-width:0;position:relative}
+.mascot{display:block;width:min(100%,450px);height:auto;max-height:460px;object-fit:contain;filter:none;background:none}
+.search-form,.psiah-hero .search-form{display:flex;align-items:center;min-height:60px;gap:10px;background:#100f0f;color:#dca89c;border:1.5px solid #ce998c;border-radius:10px;padding:6px 7px 6px 17px;box-shadow:0 4px 12px #a4675950;max-width:565px;margin-top:25px}
+.search-form input{background:transparent;color:#fff7f3;min-width:0;font-size:.97rem;padding:10px 8px}
+.search-form input::placeholder{color:#e6ceca;opacity:.9}
+.search-form button{background:var(--metal);color:#211615;border:1px solid #f2c9bc;border-radius:7px;padding:10px 22px;font-weight:700;box-shadow:inset 0 1px #ffeadf}
+.search-form button:hover{background:#e7b4a7}
+.search-form:focus-within{outline:2px solid #b77e70;outline-offset:2px}
+.search-standalone{max-width:100%;margin:22px 0 30px}
+.section-heading{margin:30px 0 18px}
+.section-heading h2{font-family:'Playfair Display',Georgia,serif;font-size:1.85rem;font-weight:400;letter-spacing:-.025em;color:#1c1717}
+.section-heading p{color:#64514b;font-size:.96rem}
+.year-grid,.subject-grid{gap:18px}
+.year-1,.year-2,.year-3{--year:#e4b3a6;--soft:#2b2220}
+.year-card,.subject-card,.page-head,.download-panel,.topic,.not-found{background:#100f0f;border:1.5px solid #c58f83;border-radius:var(--radius);color:#fcf7f5;box-shadow:var(--shadow)}
+.year-card{padding:22px 23px;min-height:175px}
+.year-card:before{height:3px;background:var(--metal)}
+.year-card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.year-card h3,.subject-card h3,.download-panel h2,.topic h3{font-size:1.15rem;font-weight:650;letter-spacing:-.015em;color:#fff9f6}
+.year-card p,.subject-card p,.page-head p,.download-panel .panel-desc,.topic p,.not-found p{color:#e4d0ca;line-height:1.58}
+.year-card p{font-size:.93rem;margin-top:1px}
+.card-foot{border-top-color:#74584f;color:#eac1b6;font-size:.83rem;margin-top:17px;padding-top:12px}
+.circle-arrow{width:32px;height:32px;background:var(--metal);border:1px solid #e7b6aa;border-radius:50%;color:#211717;flex:none}
+.year-card:hover,.subject-card:hover,.topic:hover{background:#211b1b;border-color:#edbbad;box-shadow:0 9px 20px #86584e4a;transform:translateY(-2px)}
+.subject-card{border-top:2px solid #d6a396;padding:21px;min-height:162px}
+.subject-card h3{font-size:1.17rem}
+.year-number{color:#211717;background:var(--metal);border:1px solid #eec8bc;width:48px;height:48px;margin:0;border-radius:8px;font-size:1.35rem;font-weight:650;flex:none}
+.breadcrumbs,.results-label,.back-link{color:#795247}
+.breadcrumbs [aria-current]{color:#231b19}
+.crumb-sep{color:#a88074}
+.page-head{border-left:4px solid #dca699;padding:30px 32px}
+.page-head h1{color:#fff4ef;font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.025em}
+.topic{padding:18px 21px}
+.topic-icon{color:#e5b3a6;border-color:#d8a797;background:#281e1c}
+.topic-arrow{color:#e5b3a6}
+.download-panel h2{font-size:1.3rem}
+.empty{background:#211b1a;border-color:#a4776b;color:#e8d2cb}
+.pdf-item{border-color:#70534c}
+.pdf-badge{background:var(--metal);color:#231818;border:1px solid #dfb0a2}
+.pdf-actions{color:#f0c3b6}
+.footer{background:#0b0a0a;border-top:1.5px solid #c28f83;padding:20px 0;color:#eac0b3}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand img{display:block;width:110px;height:auto;background:none;filter:none}
+.footer-brand span,.footer a{color:#e8bfb3;margin:0}
+@media(max-width:850px){
+.shell{width:calc(100% - 44px)}.topbar-inner{width:100%;grid-template-rows:100px 49px}
+.top-nav{gap:8px;padding:0 16px}.top-nav a{padding:9px 13px}
+.psiah-hero{grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:14px;min-height:390px;padding:25px 0 10px}
+.hero h1{font-size:clamp(2.05rem,5.1vw,3rem)}.hero p{font-size:.96rem;line-height:1.65}
+.mascot{max-height:355px}.year-grid,.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-body { background: var(--bg); }
-.shell { width: min(1200px, calc(100% - 72px)); }
-.topbar { background: #ffffff; border-bottom: 1px solid #dfc2b9; }
-.topbar-inner { min-height: 86px; height: 86px; gap: 26px; }
-.psiah-brand { gap: 14px; }
-.psiah-brand img { display: block; width: 151px; height: 84px; object-fit: contain; filter: none; mix-blend-mode: normal; }
-.brand-subtitle { color: #494343; border-left: 1px solid #e4d4d1; padding-left: 13px; font-size: .77rem; line-height: 1.42; font-weight: 550; }
-.top-nav { gap: 5px; margin-left: auto; }
-.top-nav a { color: #414141; padding: 12px 15px; font-weight: 550; border-radius: 5px; }
-.top-nav a:hover { color: #202020; background: #fbefec; }
-.top-nav a[aria-current=page] { color: #222222; background: transparent; box-shadow: inset 0 -2px #bd806f; }
-.search-toggle { background: transparent; color: #8e5a51; border-color: #e4c9c1; border-radius: 7px; }
-.search-toggle:hover { background: #fbefec; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e5a99b; outline-offset: 3px; }
-.skip { background: var(--white); color: var(--ink); }
-.main { padding-top: 34px; padding-bottom: 72px; }
-
-/* Hero claro, editorial e sem blocos pesados. */
-.main:has(.psiah-hero) { width: 100%; padding-top: 0; }
-.main:has(.psiah-hero) #page > .section-heading,
-.main:has(.psiah-hero) #page > .year-grid { width: min(1200px, calc(100% - 72px)); margin-left: auto; margin-right: auto; }
-.psiah-hero {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
-  gap: 42px; align-items: center;
-  padding: 40px max(36px, calc((100% - 1200px) / 2));
-  min-height: 480px; color: #292929;
-  border: 0; border-bottom: 1px solid #d9b5aa; border-radius: 0; box-shadow: none;
-  background: linear-gradient(105deg,#ffffff 0%,#fffdfc 50%,#f7e8e2 100%);
+@media(max-width:600px){
+body{background-size:730px 577px,100% 100%}
+.shell{width:calc(100% - 36px)}.topbar-inner{width:100%;grid-template-rows:112px 51px}.brand.psiah-brand{gap:0}.psiah-brand img{width:167px;height:94px}.brand-subtitle{font-size:.60rem;margin-top:-5px}
+.search-toggle{margin-right:18px;width:40px;height:40px}
+.top-nav{gap:3px;padding:0 9px;justify-content:space-evenly;overflow:visible}.top-nav a{font-size:.82rem;padding:9px 10px}
+.main{padding:21px 0 44px}.psiah-hero{grid-template-columns:1fr;min-height:0;gap:17px;padding:24px 0 6px}.hero h1{font-size:clamp(2.05rem,8.1vw,2.7rem);line-height:1.13}.hero-wordmark{width:3.4em}
+.hero p{font-size:.94rem;margin-top:13px;line-height:1.65}
+.search-form,.psiah-hero .search-form{margin-top:20px;min-height:53px;gap:5px;padding:5px 6px 5px 12px}.search-form input{font-size:.85rem;padding-left:5px}.search-form button{font-size:.85rem;padding:9px 12px}
+.mascot{width:min(100%,350px);max-height:365px}.section-heading{margin-top:22px;margin-bottom:14px}.section-heading h2{font-size:1.62rem}
+.year-grid,.subject-grid{grid-template-columns:1fr;gap:13px}.downloads{grid-template-columns:1fr}.year-card,.subject-card{min-height:0;padding:19px 20px}.page-head{padding:22px 19px}.topic{padding:15px 13px}.footer-brand{gap:7px}.footer-brand img{width:83px}.footer-brand span{font-size:.72rem;max-width:115px;white-space:normal}
 }
-.psiah-hero .hero-copy { max-width: none; min-width: 0; }
-.hero h1 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-size: clamp(2.45rem, 4vw, 3.5rem);
-  font-weight: 400; line-height: 1.14; letter-spacing: -.038em; color: #242424; max-width: 620px;
-}
-.hero-signature { white-space: nowrap; }
-.hero-wordmark {
-  width: 3.92em; height: auto; vertical-align: middle; display: inline-block;
-  margin: -.34em -.1em -.34em -.07em; filter: none; mix-blend-mode: normal;
-}
-.hero p { color: #5c5757; font-size: 1.015rem; line-height: 1.76; max-width: 550px; margin-top: 22px; }
-.mascot-wrap { display: grid; place-items: center; min-width: 0; pointer-events: none; }
-.mascot { display: block; width: 100%; max-width: 425px; height: auto; max-height: 420px; object-fit: contain; filter: none; mix-blend-mode: normal; }
-.search-form {
-  background: #fff; border: 1px solid #d1d1d1; border-radius: 8px;
-  min-height: 57px; margin-top: 28px; max-width: 530px; gap: 10px;
-  padding: 5px 6px 5px 16px; color: #555; box-shadow: none;
-}
-.search-form input { color: var(--ink); padding: 10px 7px; font-size: .95rem; }
-.search-form input::placeholder { color: #666; }
-.search-form button {
-  display: grid; place-items: center; color: #fff; background: #202020;
-  border: 0; border-radius: 5px; min-height: 43px; padding: 9px 23px; font-weight: 650;
-}
-.search-form button:hover { background: #393939; }
-.search-form:focus-within { border-color: #dca69a; box-shadow: 0 0 0 3px #e7b7a740; }
-.psiah-hero .search-form { background: #ffffff; border-color: #cfa99d; color: #986356; box-shadow: 0 4px 12px #4a302908; }
-.psiah-hero .search-form input { color: #242424; }
-.psiah-hero .search-form input::placeholder { color: #6b6464; }
-.psiah-hero .search-form button {
-  color: #1a1a1a; background: var(--metal);
-  box-shadow: inset 0 1px #fff1ebc0;
-}
-.psiah-hero .search-form button:hover { background: #eac1b3; }
-.search-standalone { margin: 24px 0 30px; max-width: 100%; }
-
-/* Biblioteca em branco e cinza neutro: ouro rosé apenas nos detalhes. */
-.section-heading { margin: 36px 0 20px; }
-.section-heading h2 {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-size: 1.85rem;
-  font-weight: 400; letter-spacing: -.034em; color: #171717;
-}
-.section-heading p { color: var(--muted); font-size: .94rem; margin-top: 5px; }
-.year-1, .year-2, .year-3 { --year: #8f574b; --soft: #f7e5df; }
-.year-grid, .subject-grid { gap: 18px; }
-.year-card, .subject-card, .download-panel, .page-head, .not-found {
-  border: 1px solid var(--line); background: var(--white); border-radius: var(--radius);
-}
-.year-card { padding: 23px 24px; min-height: 180px; box-shadow: var(--shadow); }
-.year-card:before { height: 4px; background: var(--metal); }
-.year-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-.year-number { width: 48px; height: 48px; margin: 0; border-radius: 8px; font-size: 1.4rem; font-weight: 650; }
-.year-card h3 { color: #1c1c1c; font-size: 1.18rem; font-weight: 680; letter-spacing: -.025em; }
-.year-card p { margin-top: 3px; font-size: .93rem; color: var(--muted); }
-.card-foot { color: #555; margin-top: 18px; border-top-color: #eadad5; padding-top: 12px; font-size: .83rem; font-weight: 600; }
-.circle-arrow {
-  flex: none; color: #292929; width: 33px; height: 33px; border: 1px solid #d7ada0;
-  border-radius: 50%; background: #f5dfd7; font-size: 1.18rem;
-}
-.year-card:hover, .subject-card:hover { background: #fff; border-color: #bc8272; box-shadow: 0 10px 24px #966b5728; transform: translateY(-2px); }
-.year-card:hover .circle-arrow, .subject-card:hover .circle-arrow { background: #f2d5cb; color: #242424; border-color: #e5b8ab; }
-.subject-card { box-shadow: var(--shadow); }
-.subject-card h3, .download-panel h2 { color: #191919; font-weight: 650; }
-.breadcrumbs { color: var(--muted); }
-.crumb-sep { color: #999; }
-.page-head { border-left: 4px solid var(--rose-gold); }
-.page-head h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.04em; color: #1b1b1b; }
-.topic { background: var(--white); border-color: var(--line); border-radius: 10px; box-shadow: 0 2px 8px #966b570d; }
-.topic:hover { background: #fff; border-color: #c08a79; }
-.topic-icon { border-color: #b97f70; background: var(--soft,#f6e6e1); }
-.empty { background: #faf5f3; border-color: #dcc0b7; color: var(--muted); }
-.pdf-badge { color: #4d4d4d; background: #f8e3dd; border: 1px solid #e5bcb0; }
-.footer { background: #ffffff; border-top: 1px solid #dfc2b9; padding: 21px 0; }
-.footer-brand { display: flex; align-items: center; gap: 12px; }
-.footer-brand img { width: 102px; height: auto; display: block; filter: none; mix-blend-mode: normal; }
-.footer-brand span { margin: 0; color: #5c5757; font-size: .85rem; font-weight: 550; }
-.footer a { color: #514645; }
-.back-link, .pdf-actions { color: #292929; }
-@media (max-width: 850px) {
-  .shell { width: calc(100% - 40px); }
-  .main:has(.psiah-hero) #page > .section-heading,
-  .main:has(.psiah-hero) #page > .year-grid { width: calc(100% - 40px); }
-  .topbar-inner { height: auto; padding: 5px 0 10px; gap: 6px 14px; }
-  .top-nav { gap: 3px; margin-left: 0; }
-  .top-nav a { padding: 10px 8px; }
-  .psiah-hero { min-height: 0; grid-template-columns: minmax(0,1.2fr) minmax(0,.85fr); padding: 29px 20px; gap: 16px; }
-  .hero h1 { font-size: clamp(2.25rem, 4.8vw, 2.95rem); }
-  .hero p { margin-top: 16px; font-size: .96rem; }
-  .search-form { margin-top: 20px; }
-  .psiah-brand img { width: 118px; height: 66px; }
-  .mascot { max-height: 345px; }
-}
-@media (max-width: 600px) {
-  .shell { width: calc(100% - 32px); }
-  .main:has(.psiah-hero) #page > .section-heading,
-  .main:has(.psiah-hero) #page > .year-grid { width: calc(100% - 32px); }
-  .main { padding-top: 20px; padding-bottom: 48px; }
-  .topbar-inner { gap: 5px 8px; }
-  .psiah-brand { gap: 8px; }
-  .brand-subtitle { font-size: .7rem; padding-left: 9px; }
-  .psiah-brand img { width: 109px; height: 62px; }
-  .top-nav a { font-size: .82rem; padding: 10px 6px; }
-  .psiah-hero { grid-template-columns: 1fr; padding: 28px 20px 19px; gap: 18px; background: linear-gradient(160deg,#ffffff 0%,#fffdfc 50%,#f7e8e2 100%); }
-  .hero h1 { font-size: clamp(2.05rem, 8vw, 2.65rem); line-height: 1.13; }
-  .hero-wordmark { width: 3.25em; }
-  .hero p { font-size: .94rem; line-height: 1.7; margin-top: 14px; }
-  .search-form { padding-left: 10px; gap: 4px; min-height: 52px; }
-  .search-form input { padding-left: 3px; font-size: .84rem; }
-  .search-form button { min-height: 40px; padding: 7px 13px; font-size: .85rem; }
-  .mascot { width: 90%; max-height: 280px; }
-  .year-grid, .subject-grid, .downloads { grid-template-columns: 1fr; }
-  .year-card { min-height: 0; padding: 20px; }
-  .section-heading { margin-top: 30px; }
-  .section-heading h2 { font-size: 1.6rem; }
-  .footer-brand { gap: 6px; }
-  .footer-brand img { width: 77px; }
-  .footer-brand span { font-size: .73rem; max-width: 112px; white-space: normal; }
-  .footer-inner { align-items: center; }
-}
-
-
-/* Marca mais legível em fundo branco, preservando as cores e a transparência da imagem original. */
-.psiah-brand img, .hero-wordmark, .footer-brand img {
-  filter: brightness(.86) contrast(1.10) saturate(1.12);
-}
-.hero-wordmark { margin-top: -.23em; margin-bottom: -.34em; }
-.mascot-wrap { position: relative; z-index: 1; }
-.search-form button { color: #242424; background: var(--metal); border: 1px solid #cb998b; }
-.search-form button:hover { background: #eac1b3; }
-.page-head, .not-found { box-shadow: var(--shadow); }
-.subject-card { border-top: 3px solid #d0a091; }
-.back-link, .pdf-actions { color: #8f574b; }
-
-/* Ornamentos científicos: traços finos, sem interferir na leitura. */
-.main { position: relative; isolation: isolate; }
-.catalog-ornaments, .hero-ornaments { pointer-events: none; user-select: none; position: absolute; inset: 0; overflow: hidden; }
-.catalog-ornaments { z-index: -1; }
-.hero-ornaments { z-index: 0; }
-.ornament { position: absolute; display: block; color: #b87d6d; opacity: .32; }
-.ornament-atom { width: 92px; height: 92px; background: radial-gradient(circle at center, currentColor 0 3px, transparent 3.7px); }
-.ornament-atom::before, .ornament-atom::after, .ornament-atom > i {
-  content: ""; position: absolute; left: 5%; top: 32%; width: 90%; height: 36%;
-  border: 1.4px solid currentColor; border-radius: 50%; box-sizing: border-box;
-}
-.ornament-atom::before { transform: rotate(30deg); }
-.ornament-atom::after { transform: rotate(-30deg); }
-.ornament-atom > i { transform: rotate(90deg); }
-.ornament-star { width: 24px; aspect-ratio: 1; background: currentColor; clip-path: polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%); }
-.ornament-equation { font: italic 25px Georgia,serif; letter-spacing: .03em; white-space: nowrap; }
-.ornament-wave { display: flex; gap: 0; width: 90px; height: 32px; align-items: center; transform: rotate(-12deg); }
-.ornament-wave > i { width: 30px; height: 18px; border: 1.5px solid currentColor; border-radius: 50%; border-left: 0; border-right: 0; border-bottom: 0; }
-.ornament-wave > i:nth-child(2) { border-top: 0; border-bottom: 1.5px solid currentColor; }
-.hero-ornaments .atom-a { left: max(8px,calc((100% - 1390px)/2)); bottom: 36px; transform: rotate(-12deg); opacity: .20; }
-.hero-ornaments .star-a { right: 7%; top: 30px; width: 20px; opacity: .53; }
-.hero-ornaments .star-b { left: 57%; top: 58px; width: 15px; opacity: .42; }
-.hero-ornaments .equation-a { right: 4%; bottom: 38px; font-size: 22px; opacity: .42; }
-.hero-ornaments .wave-a { left: 60%; bottom: 29px; opacity: .32; }
-.catalog-ornaments .atom-a { right: 5%; top: 34px; width: 60px; height: 60px; opacity: .25; }
-.main:has(.psiah-hero) .catalog-ornaments .atom-a { top: 540px; right: max(20px,calc((100% - 1170px)/2)); }
-.catalog-ornaments .star-a { left: 1%; bottom: 26px; width: 20px; }
-.catalog-ornaments .star-b { right: 3%; bottom: 29px; width: 11px; opacity: .38; }
-.catalog-ornaments .wave-a { right: 9%; bottom: 9px; opacity: .25; }
-/* O catálogo mantém a leitura limpa em telas menores. */
-@media (max-width: 1100px) {
-  .hero-ornaments .atom-a { display: none; }
-  .hero-ornaments .equation-a { right: 2%; bottom: 18px; font-size: 18px; }
-  .hero-ornaments .wave-a { left: 68%; }
-}
-@media (max-width: 600px) {
-  .hero-ornaments .star-a { right: 11%; top: auto; bottom: 230px; width: 19px; }
-  .hero-ornaments .star-b { left: 10%; top: auto; bottom: 176px; }
-  .hero-ornaments .equation-a { bottom: 35px; right: 5%; font-size: 17px; opacity: .28; }
-  .hero-ornaments .wave-a { display: none; }
-  .main:has(.psiah-hero) .catalog-ornaments .atom-a, .catalog-ornaments .atom-a { display: none; }
-  .catalog-ornaments .wave-a { bottom: 5px; }
-}
-
-/* Cabeçalho preto e ornamentos rosé. */
-.topbar{background:#111;border-bottom:2px solid #c58f80}
-.topbar .brand-subtitle{color:#fff;border-color:#76574f}
-.topbar .top-nav a{color:#f8f4f3}
-.topbar .top-nav a:hover{background:#302725;color:#fff}
-.topbar .top-nav a[aria-current=page]{color:#f4c6b7;box-shadow:inset 0 -2px #e5b09f}
-.topbar .search-toggle{color:#f4c6b7;border-color:#9b7165}
-.topbar .search-toggle:hover{background:#302725}
-.psiah-brand img{filter:none;background:#111}
-.hero-wordmark{filter:none;background:#080808;border-radius:4px}
-.mascot-wrap{background:#000;border-radius:12px;padding:12px}
-.ornament-equation,.ornament-wave{display:none!important}
-.ornament-star{background:linear-gradient(135deg,#f8d6c8,#b77765 55%,#edb8a7);clip-path:polygon(50% 0,56% 34%,66% 44%,100% 50%,66% 56%,56% 66%,50% 100%,44% 66%,34% 56%,0 50%,34% 44%,44% 34%)}
-.hero-ornaments .atom-b{right:2%;top:35%;width:65px;height:65px;opacity:.35}
-.hero-ornaments .atom-c{left:49%;bottom:12px;width:55px;height:55px;opacity:.25}
-.catalog-ornaments .atom-b{left:2%;bottom:65px;width:70px;height:70px}
-.catalog-ornaments .atom-c{right:2%;bottom:65px;width:48px;height:48px}
-.hero-ornaments .star-c{left:3%;top:20px;width:17px}
-.catalog-ornaments .star-c{right:16%;bottom:18px;width:18px}
-.psiah-hero{position:relative}
-.hero-copy{position:relative;z-index:1}
-@media(max-width:600px){.hero-ornaments .atom-b,.hero-ornaments .atom-c{opacity:.16}.mascot-wrap{max-width:360px;margin:auto;width:100%}}
-
-/* Preto e rosé claro, com contraste nas áreas de estudo. */
-:root{--bg:#151313;--ink:#292424;--line:#d4a99c;--muted:#63514e}
-body{background:#151313}
-.psiah-hero,.psiah-hero.hero{background:linear-gradient(115deg,#100e0e,#211a1a);border-bottom:1px solid #b78273}
-.hero h1{color:#f7e4df}.hero p{color:#efd6ce}
-.hero-wordmark,.mascot-wrap,.psiah-brand img{background:transparent;filter:none}
-.mascot-wrap{padding:0}
-.section-heading h2{color:#f6d0c3}.section-heading p,.breadcrumbs,.breadcrumbs a,.results-label,.back-link{color:#f2c9bc}
-.footer{background:#100e0e;border-color:#a77568}.footer a,.footer-brand span{color:#f3d1c5}.footer-brand img{filter:none}
-.ornament{color:#eab5a4;opacity:.46}
-.catalog-ornaments{position:fixed}
-.year-card,.subject-card,.download-panel,.page-head,.topic,.not-found{background:#fff7f4;border-color:#d6a89a}
-.year-card:hover,.subject-card:hover,.topic:hover{background:#fff}
-.hero-ornaments .atom-a{display:block;opacity:.25}
-.catalog-ornaments .atom-b{left:2%;top:45%;bottom:auto}
-.catalog-ornaments .atom-c{right:2%;top:72%;bottom:auto}
-.catalog-ornaments .star-c{right:7%;top:36%;bottom:auto}
+@media(max-width:350px){.hero h1{font-size:1.95rem}.hero-wordmark{width:3em}.top-nav a{padding:8px;font-size:.77rem}.search-form input{font-size:.79rem}}

@@ -10,18 +10,17 @@
   const matterCount = (ano, mat) => mat.conteudos.reduce((n,t)=>n+topicCount(ano,mat,t),0);
   const yearCount = ano => ano.materias.reduce((n,m)=>n+matterCount(ano,m),0);
   const yearClass = ano => `year-${ano.id[0]}`;
-  const searchForm = (value='',standalone=false) => `<form class="search-form ${standalone?'search-standalone':''}" role="search"><span class="magnifier" aria-hidden="true"></span><input type="search" name="busca" aria-label="Pesquisar materiais" placeholder="Pesquisar matérias e conteúdos" value="${esc(value)}" required><button type="submit">Buscar</button></form>`;
+  const searchForm = (value='',standalone=false) => `<form class="search-form ${standalone?'search-standalone':''}" role="search"><span class="magnifier" aria-hidden="true"></span><input type="search" name="busca" aria-label="Pesquisar materiais" placeholder="Buscar matéria ou conteúdo" value="${esc(value)}" required><button type="submit">Buscar</button></form>`;
   const crumb = items => `<nav class="breadcrumbs" aria-label="Caminho"><a href="#/">Início</a>${items.map((i,idx)=>`<span class="crumb-sep" aria-hidden="true">/</span>${idx===items.length-1?`<span aria-current="page">${esc(i[0])}</span>`:`<a href="${i[1]}">${esc(i[0])}</a>`}`).join('')}</nav>`;
   const section = (title,desc='') => `<div class="section-heading"><div><h2>${esc(title)}</h2>${desc?`<p>${esc(desc)}</p>`:''}</div></div>`;
   const head = (ano,title,desc,yearBadge=false) => `<div class="page-head ${yearClass(ano)}">${yearBadge?`<span class="year-number" aria-hidden="true">${esc(ano.numero)}</span>`:''}<div><h1>${esc(title)}</h1><p>${esc(desc)}</p></div></div>`;
   const home = () => `<section class="hero psiah-hero" aria-labelledby="hero-title">
-      <div class="hero-ornaments" aria-hidden="true"><span class="ornament ornament-atom atom-a"><i></i></span><span class="ornament ornament-star star-a"></span><span class="ornament ornament-star star-b"></span><span class="ornament ornament-atom atom-b"><i></i></span><span class="ornament ornament-atom atom-c"><i></i></span><span class="ornament ornament-star star-c"></span></div>
       <div class="hero-copy">
-        <h1 id="hero-title">Desvende o universo da Física <span class="hero-signature">com a <img class="hero-wordmark" src="assets/psiah-logo-transparente.png" alt="Psiah" width="1672" height="941"></span></h1>
+        <h1 id="hero-title">Desvende o universo da Física <span class="hero-signature">com a <img class="hero-wordmark" src="assets/psiah-logo-oficial.webp" alt="Psiah" width="1050" height="591"></span></h1>
         <p>Estude a teoria, aplique os conceitos e aprofunde seus conhecimentos. Acesse nossos planos de aula, materiais didáticos, listas de exercícios, testes e avaliações.</p>
         ${searchForm()}
       </div>
-      <div class="mascot-wrap"><img class="mascot" src="assets/psiah-mascote-transparente.png" alt="Mascote da Psiah, com um livro de Física e um átomo na mão" width="1031" height="1526" fetchpriority="high"></div>
+      <div class="mascot-wrap"><img class="mascot" src="assets/psiah-mascote-oficial.webp" alt="Mascote da Psiah, com um livro de Física e um átomo na mão" width="970" height="1018" fetchpriority="high"></div>
     </section>
     ${section('Escolha seu ano','Materiais organizados por matéria e conteúdo.')}
     <div class="year-grid">${CATALOGO.map(ano=>`<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><div class="year-card-top"><h3>${esc(ano.titulo)} do Ensino Médio</h3><span class="circle-arrow" aria-hidden="true">→</span></div><p>${esc(ano.descricao)}</p><div class="card-foot"><span>${formatCount(ano.materias.length,'matéria','matérias')} · ${formatCount(yearCount(ano),'PDF','PDFs')}</span></div></a>`).join('')}</div>`;
@@ -69,4 +68,5 @@
   document.getElementById('skip-link')?.addEventListener('click',event=>{event.preventDefault();document.getElementById('principal').focus();});
   window.addEventListener('hashchange',render);render();
 })();
+
 
