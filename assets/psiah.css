@@ -1,7 +1,7 @@
 /* Psiah • identidade original: preto, branco rosado e ouro rosé metálico. */
 @font-face{font-family:'Playfair Display';src:url('PlayfairDisplay_400Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 :root{color-scheme:light;--bg:#fff9f3;--white:#fffaf7;--ink:#201a19;--muted:#655552;--line:#ca988b;--navy:#111010;--accent:#895348;--blue:#c99685;--green:#c99685;--purple:#c99685;--rose:#d9a89b;--rose-light:#f3cfc4;--metal:linear-gradient(135deg,#c58e80 0%,#f7d5cb 24%,#bc8171 51%,#eebcaf 75%,#f9ddd2 100%);--radius:12px;--shadow:0 5px 16px #9e625b26,0 2px 4px #201a1910;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body{background-color:var(--bg);background-image:url('ornamentos.svg?v=3'),linear-gradient(115deg,#fffaf5,#f9ede8);background-size:1000px 790px,100% 100%;background-repeat:repeat,no-repeat}
+body{background-color:var(--bg);background-image:linear-gradient(115deg,#fffaf5,#f9ede8);background-size:1000px 790px,100% 100%;background-repeat:repeat,no-repeat}
 .shell{width:min(1200px,calc(100% - 72px))}
 .topbar{background:#000;border-bottom:2px solid #c28f83;box-shadow:0 3px 12px #694b4514;position:relative;z-index:2}
 .topbar-inner{width:100%;max-width:none;display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:108px 52px;gap:0;min-height:0;height:auto;padding:0;justify-content:stretch;align-items:center}
@@ -149,7 +149,7 @@ body{background-size:730px 577px,100% 100%}
 }
 body{
   background-color:#fff9f3;
-  background-image:url('ornamentos.svg?v=4'),linear-gradient(120deg,#fffbf7 0%,#faefea 100%);
+  background-image:linear-gradient(120deg,#fffbf7 0%,#faefea 100%);
   background-size:920px 727px,100% 100%;
   background-repeat:repeat,no-repeat;
 }
@@ -190,7 +190,7 @@ body{
 }
 .psiah-hero,.hero.psiah-hero{
   background-color:#000;
-  background-image:url('ornamentos-escuros.svg?v=1');
+  background-image:none;
   background-position:center;
   background-size:100% 100%;
   background-repeat:no-repeat;
@@ -462,3 +462,70 @@ body{
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
   .year-card:hover,.subject-card:hover,.topic:hover{transform:none}
 }
+
+
+/* Ornamentos completos em espaços reservados: nenhum mosaico, recorte,
+   ou desenho sob as caixas de conteúdo. */
+body{
+  background-color:#fff9f3;
+  background-image:linear-gradient(120deg,#fffbf7 0%,#faefea 100%);
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+.psiah-hero,.hero.psiah-hero{position:relative;background-color:#000;background-image:none}
+.page-ornaments{position:absolute;inset:0;pointer-events:none;z-index:0}
+#page{position:relative;z-index:1}
+.ornament-rail{
+  position:absolute;top:18px;bottom:36px;
+  width:min(96px,calc(5vw - 20px));
+  display:grid;grid-template-rows:repeat(4,minmax(0,1fr));align-items:center;justify-items:center;
+  gap:12px;
+}
+.ornament-rail.left{right:calc(100% + 7px)}
+.ornament-rail.right{left:calc(100% + 7px)}
+.ornament-rail img{
+  display:block;width:100%;height:100%;max-height:84px;min-width:0;min-height:0;
+  object-fit:contain;opacity:.93;
+}
+.hero-ornaments{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+}
+.hero-ornaments img{
+  display:block;position:absolute;object-fit:contain;
+  width:clamp(30px,3.6vw,58px);height:auto;aspect-ratio:144/120;opacity:.92;
+}
+.hero-ornaments .top-left{top:7px;left:12px}
+.hero-ornaments .top-right{top:7px;right:12px}
+.hero-ornaments .bottom-left{bottom:7px;left:12px}
+.hero-ornaments .bottom-right{bottom:7px;right:12px}
+/* A decoração ocupa sua própria coluna, sem cobrir títulos ou cartões. */
+.section-heading{align-items:center}
+.section-heading>div{min-width:0;flex:1}
+.section-heading::after{
+  content:"";display:block;flex:none;width:clamp(92px,12vw,172px);
+  height:clamp(28px,4vw,47px);
+  background:url('ornamento-faixa.svg?v=1') center/contain no-repeat;
+  opacity:.94;
+}
+.ornament-finish{
+  display:flex;align-items:center;justify-content:center;
+  gap:12px;width:100%;margin:27px 0 0;pointer-events:none;
+}
+.ornament-finish img{width:46px;height:39px;object-fit:contain;opacity:.93}
+@media(min-width:851px){
+  .psiah-hero,.hero.psiah-hero{padding-block:clamp(38px,3.85vw,65px)}
+}
+@media(max-width:850px){
+  .ornament-rail{display:none}
+  .hero-ornaments img{width:27px}
+}
+@media(max-width:600px){
+  .psiah-hero,.hero.psiah-hero{padding-top:38px;padding-bottom:38px}
+  .hero-ornaments img{width:33px}
+  .hero-ornaments .top-left,.hero-ornaments .top-right{top:5px}
+  .hero-ornaments .bottom-left,.hero-ornaments .bottom-right{bottom:5px}
+  .section-heading::after{width:92px;height:28px}
+  .ornament-finish{margin-top:22px;gap:10px}
+  .ornament-finish img{width:40px;height:34px}
+}
+@media(max-width:365px){.section-heading::after{width:73px;height:24px}}
