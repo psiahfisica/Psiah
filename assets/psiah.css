@@ -252,3 +252,53 @@ body{
   .subject-card .physics-card-copy h3{font-size:1.09rem}
 }
 @media(max-width:350px){.physics-card-main{grid-template-columns:60px minmax(0,1fr) auto;gap:9px}.year-card .circle-arrow{width:26px;height:26px}.subject-card .physics-card-main{grid-template-columns:61px minmax(0,1fr)}}
+
+
+/* Um sistema de navegação leve, sem setas circulares. */
+.year-card .physics-card-main{grid-template-columns:clamp(72px,6.7vw,102px) minmax(0,1fr)}
+.card-foot{gap:10px}
+.card-access{font-size:.83rem;line-height:1.4;font-weight:650;letter-spacing:.015em;color:#f2c7b9;white-space:nowrap;display:inline-block;border-bottom:1px solid #bf887a; padding:0 0 2px;transition:color .18s,border-color .18s}
+.year-card:hover .card-access,.subject-card:hover .card-access,.topic:hover .card-access{color:#fff3ed;border-bottom-color:#fff0e6}
+.topic{display:grid;grid-template-columns:68px minmax(0,1fr) auto;gap:17px;min-height:92px;padding:12px 22px}
+.topic-art{display:block;width:100%;height:auto;max-height:80px;aspect-ratio:80/64;overflow:visible;flex:none}
+.topic-list-art{width:68px;height:55px;padding:3px;background:#171313;border-radius:9px;border:1px solid #a4776b55}
+.topic-text{min-width:0}
+.topic-text h3{font-size:1.11rem;line-height:1.35}
+.topic-text p{margin-top:4px;font-size:.85rem;color:#e2cfc6}
+.topic-access{justify-self:end;margin-right:3px}
+.page-head .topic-head-art{width:clamp(60px,6vw,94px);max-height:78px;margin-right:3px}
+.page-head>div{min-width:0}
+.page-head h1{overflow-wrap:anywhere}
+.materials-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:18px;margin-top:24px}
+.materials-grid>.download-panel{grid-column:span 2;display:flex;flex-direction:column;min-width:0;padding:24px}
+.materials-grid>.download-panel:nth-child(n+4){grid-column:span 3}
+.material-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:20px;min-height:66px}
+.material-heading>div{min-width:0}
+.material-heading .material-icon{width:49px;height:44px;padding:2px;flex:none;margin-top:2px}
+.material-heading h2{font-family:inherit;font-size:1.18rem;font-weight:650;line-height:1.28;color:#fff8f3;margin:0 0 6px}
+.material-heading p{margin:0;line-height:1.5;font-size:.91rem;color:#e4d0ca}
+.materials-grid .empty{margin-top:auto;min-height:52px;padding:14px;background:#171313;border:1px solid #ae7e724f;color:#d5beb6;border-radius:8px;font-size:.87rem}
+.materials-grid .pdf-actions a{text-decoration:none;border-bottom:1px solid #c48f8175;padding-bottom:2px}
+.back-link{padding:10px 0;border-bottom:1px solid #aa7363}
+@media(max-width:1100px){
+  .materials-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .materials-grid>.download-panel,.materials-grid>.download-panel:nth-child(n+4){grid-column:span 1}
+  .materials-grid>.download-panel:last-child{grid-column:1/-1}
+}
+@media(min-width:851px) and (max-width:1150px){.year-card .physics-card-main{grid-template-columns:68px minmax(0,1fr)}}
+@media(max-width:600px){
+  .year-card .physics-card-main{grid-template-columns:76px minmax(0,1fr)}
+  .card-access{font-size:.78rem}
+  .topic{grid-template-columns:53px minmax(0,1fr) auto;gap:10px;padding:12px;min-height:78px}
+  .topic-list-art{width:53px;height:45px}
+  .topic-text h3{font-size:.98rem;line-height:1.28}
+  .topic-text p{font-size:.78rem}
+  .topic-access{margin-right:0;font-size:.74rem}
+  .page-head .topic-head-art{width:60px;max-height:56px;margin:0}
+  .materials-grid{grid-template-columns:1fr;gap:13px;margin-top:18px}
+  .materials-grid>.download-panel,.materials-grid>.download-panel:last-child{grid-column:1;padding:19px}
+  .material-heading{min-height:0;gap:10px;margin-bottom:14px}
+  .material-heading .material-icon{width:42px;height:38px}
+  .material-heading h2{font-size:1.12rem}
+}
+@media(max-width:350px){.year-card .physics-card-main{grid-template-columns:60px minmax(0,1fr)}.topic{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.topic-list-art{width:46px;height:40px}}

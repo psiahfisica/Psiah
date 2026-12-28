@@ -22,7 +22,7 @@ def gerar_indice():
     indice = {}
     for pdf in sorted((p for p in BASE.rglob("*") if p.is_file() and p.suffix.lower() == ".pdf"), key=chave_natural):
         partes = pdf.relative_to(BASE).parts
-        if len(partes) != 5 or partes[3] not in ("conteudo", "exercicios"):
+        if len(partes) != 5 or partes[3] not in ("conteudo", "exercicios", "planos-de-aula", "testes", "avaliacoes"):
             print(f"AVISO: ignorado, estrutura incorreta: {pdf.relative_to(ROOT)}")
             continue
         url = "/".join(quote(parte, safe="") for parte in pdf.relative_to(ROOT).parts)

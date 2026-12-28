@@ -1,6 +1,6 @@
 # Psiah Física — Ensino Médio
 
-Portal estático da Psiah para publicar materiais didáticos em PDF, organizado por **ano → matéria → conteúdo**. Cada conteúdo tem duas áreas: conteúdo teórico (apostilas, resumos etc.) e listas de exercícios. A identidade visual usa a logomarca e a mascote oficiais fornecidas pela responsável pelo projeto, com preto e rose gold.
+Portal estático da Psiah para publicar materiais didáticos em PDF, organizado por **ano → matéria → conteúdo**. Cada conteúdo possui cinco áreas de PDF: conteúdo teórico, listas de exercícios, planos de aula, testes e avaliações. A identidade visual usa a logomarca e a mascote oficiais fornecidas pela responsável pelo projeto, com preto e rose gold.
 
 ## Navegação
 
@@ -13,7 +13,7 @@ A organização inicial é uma sugestão editável, não uma grade curricular of
 ## Como adicionar um PDF
 
 1. Abra a pasta `materiais` e selecione o ano, a matéria e o conteúdo desejados.
-2. Escolha a pasta `conteudo` (apostilas e resumos) ou `exercicios` (listas de questões).
+2. Escolha uma das cinco pastas: `conteudo` (apostilas e resumos), `exercicios` (listas de questões), `planos-de-aula`, `testes` ou `avaliacoes`.
 3. Adicione o PDF com um nome reconhecível, como `Resumo - Movimento Uniforme.pdf`.
 4. Faça o commit/push na branch `main`. A automação atualiza o índice e publica o portal; não é necessário editar os links manualmente.
 
@@ -22,6 +22,9 @@ Exemplos:
 ```
 materiais/1-ano/cinematica/movimento-uniforme/conteudo/Resumo - Movimento Uniforme.pdf
 materiais/1-ano/cinematica/movimento-uniforme/exercicios/Lista 01 - Movimento Uniforme.pdf
+materiais/1-ano/cinematica/movimento-uniforme/planos-de-aula/Plano de Aula.pdf
+materiais/1-ano/cinematica/movimento-uniforme/testes/Teste.pdf
+materiais/1-ano/cinematica/movimento-uniforme/avaliacoes/Avaliacao.pdf
 ```
 
 Os nomes de arquivos aparecem no portal sem a extensão `.pdf`. Use apenas materiais que você tem autorização para publicar, pois o site e seus PDFs serão públicos.
