@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="600" viewBox="0 0 1440 600">
+<defs>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a86d60"/><stop offset=".42" stop-color="#f2c3b6"/><stop offset=".65" stop-color="#c38a7a"/><stop offset="1" stop-color="#e0ad9e"/></linearGradient>
+<radialGradient id="m" cx=".3" cy=".24" r=".78"><stop stop-color="#ffe1d3"/><stop offset=".46" stop-color="#d4a08e"/><stop offset="1" stop-color="#875043"/></radialGradient>
+<g id="atom" fill="none" stroke="url(#r)" stroke-width="1.7"><ellipse rx="44" ry="17" transform="rotate(25)"/><ellipse rx="44" ry="17" transform="rotate(85)"/><ellipse rx="44" ry="17" transform="rotate(145)"/><circle r="6.5" fill="url(#m)" stroke-width=".5"/><circle cx="39" cy="18" r="3.5" fill="url(#m)" stroke-width=".5"/><circle cx="-35" cy="23" r="3" fill="url(#m)" stroke-width=".5"/></g>
+<path id="star" d="M0,-11 Q1.6,-1.6 11,0 Q1.6,1.6 0,11 Q-1.6,1.6 -11,0 Q-1.6,-1.6 0,-11Z" fill="url(#m)"/>
+<g id="orbits" fill="none" stroke="url(#r)" stroke-width="1.15"><ellipse rx="145" ry="65" transform="rotate(-28)"/><ellipse rx="156" ry="60" transform="rotate(39)" stroke-dasharray="6 8" opacity=".7"/><circle cx="123" cy="-65" r="4" fill="url(#m)"/></g>
+</defs><g opacity=".78">
+<use href="#orbits" transform="translate(-70 7) scale(.86)"/>
+<use href="#star" transform="translate(102 26) scale(.76)"/>
+<use href="#star" transform="translate(151 15) scale(.36)"/>
+<circle cx="189" cy="38" r="2" fill="url(#m)"/>
+<use href="#star" transform="translate(713 38) scale(.68)"/>
+<use href="#atom" transform="translate(815 25) rotate(6) scale(.46)"/>
+<use href="#star" transform="translate(1377 54) scale(.85)"/>
+<use href="#atom" transform="translate(1415 130) rotate(20) scale(.74)"/>
+<use href="#star" transform="translate(1393 280) scale(.42)"/>
+<use href="#star" transform="translate(1382 425) scale(.62)"/>
+<use href="#orbits" transform="translate(1440 595) rotate(10) scale(.93)"/>
+<use href="#star" transform="translate(1298 563) scale(.65)"/>
+<use href="#star" transform="translate(1217 574) scale(.35)"/>
+<use href="#atom" transform="translate(29 551) rotate(-15) scale(.72)"/>
+<use href="#star" transform="translate(97 575) scale(.6)"/>
+<use href="#star" transform="translate(211 566) scale(.35)"/>
+<circle cx="164" cy="584" r="2.4" fill="url(#m)"/>
+</g></svg>
