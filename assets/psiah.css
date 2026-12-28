@@ -219,3 +219,36 @@ body{
   .section-heading{margin-top:25px;margin-bottom:14px}
 }
 @media(max-width:350px){.top-nav a{font-size:.78rem;padding:9px 8px}.top-nav{gap:1px}}
+
+
+/* Esquemas científicos exclusivos por área, integrados aos cartões sem alterar a identidade. */
+.physics-card-main{display:grid;grid-template-columns:clamp(72px,6.7vw,102px) minmax(0,1fr) auto;align-items:center;gap:15px;flex:1;min-width:0}
+.physics-card-art{display:block;width:100%;height:auto;aspect-ratio:100/80;overflow:visible;flex:none;filter:drop-shadow(0 1px 2px #d4a39622)}
+.physics-card-copy{min-width:0;align-self:center}
+.physics-card-copy h3{margin:0 0 7px;color:#fff8f4;font-size:1.16rem;line-height:1.28}
+.physics-card-copy p{margin:0;font-size:.93rem;color:#e4d0ca;line-height:1.55}
+.year-card .physics-card-main .circle-arrow{align-self:start;margin-top:2px}
+.year-card{min-height:184px}
+.year-card .card-foot{margin-top:17px}
+.subject-card .physics-card-main{grid-template-columns:clamp(62px,5.9vw,90px) minmax(0,1fr);gap:14px}
+.subject-card .physics-card-copy h3{font-size:1.13rem}
+.subject-card .physics-card-copy p{font-size:.91rem}
+.subject-card .card-foot{margin-top:16px}
+@media(min-width:1500px){.physics-card-main{gap:17px}.year-card .physics-card-copy h3{font-size:1.23rem}}
+@media(min-width:851px) and (max-width:1150px){
+  .physics-card-main{grid-template-columns:68px minmax(0,1fr) auto;gap:9px}
+  .year-card{padding:18px 16px}.year-card .circle-arrow{width:28px;height:28px}
+  .physics-card-copy h3{font-size:1.04rem}.physics-card-copy p{font-size:.88rem}
+  .subject-card .physics-card-main{grid-template-columns:65px minmax(0,1fr);gap:10px}
+}
+@media(max-width:850px){
+  .physics-card-main{grid-template-columns:80px minmax(0,1fr) auto;gap:12px}
+}
+@media(max-width:600px){
+  .physics-card-main{grid-template-columns:76px minmax(0,1fr) auto;gap:11px}
+  .physics-card-copy h3{font-size:1.06rem}.physics-card-copy p{font-size:.88rem}
+  .year-card{min-height:0}.year-card .card-foot{margin-top:13px}
+  .subject-card .physics-card-main{grid-template-columns:72px minmax(0,1fr);gap:12px}
+  .subject-card .physics-card-copy h3{font-size:1.09rem}
+}
+@media(max-width:350px){.physics-card-main{grid-template-columns:60px minmax(0,1fr) auto;gap:9px}.year-card .circle-arrow{width:26px;height:26px}.subject-card .physics-card-main{grid-template-columns:61px minmax(0,1fr)}}
