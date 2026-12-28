@@ -504,7 +504,7 @@ body{
 .section-heading::after{
   content:"";display:block;flex:none;width:clamp(92px,12vw,172px);
   height:clamp(28px,4vw,47px);
-  background:url('ornamento-faixa.svg?v=1') center/contain no-repeat;
+  background:url('ornamento-faixa.svg?v=2') center/contain no-repeat;
   opacity:.94;
 }
 .ornament-finish{
