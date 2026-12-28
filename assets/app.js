@@ -1,11 +1,18 @@
 (() => {
   'use strict';
   const page = document.getElementById('page');
-  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([123])[⁰°](?=\s*ano\b)/g,'$1º');
+  const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+    .replace(/\b([123])\s*[º°⁰ªaAo.]?\s*(?:ano|serie)\b/g,'$1º ano')
+    .replace(/[-_–—./(),;:]+/g,' ').replace(/\s+/g,' ').trim();
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const formatCount = (n,one,many) => `${n} ${n === 1 ? one : many}`;
   const url = (...ids) => '#/' + ids.map(encodeURIComponent).join('/');
-  const typeFiles = (ano,mat,top,tipo) => ARQUIVOS[`${ano}/${mat}/${top}/${tipo}`] || [];
+  const fileIndex = typeof ARQUIVOS !== 'undefined' && ARQUIVOS && typeof ARQUIVOS === 'object' ? ARQUIVOS : null;
+  const typeFiles = (ano,mat,top,tipo) => {
+    const files=fileIndex?.[`${ano}/${mat}/${top}/${tipo}`];
+    return Array.isArray(files)?files.filter(file=>file&&typeof file.url==='string'&&typeof file.titulo==='string'&&['PDF','DOCX','DOC'].includes(fileFormat(file))):[];
+  };
+  const countFilesLabel = (n,one='arquivo',many='arquivos') => fileIndex ? formatCount(n,one,many) : 'Arquivos indisponíveis';
   const MATERIAL_TYPES = [
     {id:'conteudo',title:'Conteúdos teóricos',desc:'Apostilas, resumos e materiais de estudo.'},
     {id:'planos-de-aula',title:'Planos de aula',desc:'Roteiros, objetivos e propostas de atividades.'},
@@ -66,14 +73,14 @@
       <div class="mascot-wrap"><div class="mascot-art"><img class="mascot" src="assets/psiah-mascote-original.webp" alt="Mascote da Psiah, com um livro de Física e um átomo na mão" width="1224" height="1285" fetchpriority="high"></div></div>
     </section>
     ${section('Escolha seu ano','Materiais organizados por matéria e conteúdo.')}
-    <div class="year-grid">${CATALOGO.map(ano=>`<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><div class="physics-card-main">${physicsIcon(yearDrawing[ano.id])}<div class="physics-card-copy"><h3>${esc(ano.titulo)} do Ensino Médio</h3><p>${esc(ano.descricao)}</p></div></div><div class="card-foot"><span>${formatCount(ano.materias.length,'matéria','matérias')} · ${formatCount(yearCount(ano),'arquivo','arquivos')}</span><span class="card-access">Ver matérias</span></div></a>`).join('')}</div>`;
-  const year = ano => `${crumb([[ano.titulo,url(ano.id)]])}${head(ano,`${ano.titulo} do Ensino Médio`,ano.descricao,true)}${section('Matérias','Selecione uma matéria para acessar os conteúdos.')}<div class="subject-grid">${ano.materias.map(mat=>`<a href="${url(ano.id,mat.id)}" class="subject-card ${yearClass(ano)}"><div class="physics-card-main">${physicsIcon(mat.id)}<div class="physics-card-copy"><h3>${esc(mat.titulo)}</h3><p>${esc(mat.descricao)}</p></div></div><div class="card-foot"><span>${formatCount(mat.conteudos.length,'conteúdo','conteúdos')} · ${formatCount(matterCount(ano,mat),'arquivo','arquivos')}</span><span class="card-access">Ver conteúdos</span></div></a>`).join('')}</div>`;
-  const topicLink = (ano,mat,top,desc) => `<a class="topic ${yearClass(ano)}" href="${url(ano.id,mat.id,top[0])}">${TopicArt.svg(top[0],'topic-list-art')}<div class="topic-text"><h3>${esc(top[1])}</h3><p>${esc(desc || formatCount(topicCount(ano,mat,top),'arquivo disponível','arquivos disponíveis'))}</p></div><span class="card-access topic-access">Acessar</span></a>`;
+    <div class="year-grid">${CATALOGO.map(ano=>`<a class="year-card ${yearClass(ano)}" href="${url(ano.id)}"><div class="physics-card-main">${physicsIcon(yearDrawing[ano.id])}<div class="physics-card-copy"><h3>${esc(ano.titulo)} do Ensino Médio</h3><p>${esc(ano.descricao)}</p></div></div><div class="card-foot"><span>${formatCount(ano.materias.length,'matéria','matérias')} · ${countFilesLabel(yearCount(ano))}</span><span class="card-access">Ver matérias</span></div></a>`).join('')}</div>`;
+  const year = ano => `${crumb([[ano.titulo,url(ano.id)]])}${head(ano,`${ano.titulo} do Ensino Médio`,ano.descricao,true)}${section('Matérias','Selecione uma matéria para acessar os conteúdos.')}<div class="subject-grid">${ano.materias.map(mat=>`<a href="${url(ano.id,mat.id)}" class="subject-card ${yearClass(ano)}"><div class="physics-card-main">${physicsIcon(mat.id)}<div class="physics-card-copy"><h3>${esc(mat.titulo)}</h3><p>${esc(mat.descricao)}</p></div></div><div class="card-foot"><span>${formatCount(mat.conteudos.length,'conteúdo','conteúdos')} · ${countFilesLabel(matterCount(ano,mat))}</span><span class="card-access">Ver conteúdos</span></div></a>`).join('')}</div>`;
+  const topicLink = (ano,mat,top,desc) => `<a class="topic ${yearClass(ano)}" href="${url(ano.id,mat.id,top[0])}">${TopicArt.svg(top[0],'topic-list-art')}<div class="topic-text"><h3>${esc(top[1])}</h3><p>${esc(desc || countFilesLabel(topicCount(ano,mat,top),'arquivo disponível','arquivos disponíveis'))}</p></div><span class="card-access topic-access">Acessar</span></a>`;
   const matter = (ano,mat) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)]])}${head(ano,mat.titulo,mat.descricao,false,'',mat.id)}${section('Conteúdos','Escolha o assunto que deseja estudar.')}<div class="list">${mat.conteudos.map(t=>topicLink(ano,mat,t)).join('')}</div><a class="back-link" href="${url(ano.id)}">Voltar para o ${esc(ano.titulo)}</a>`;
-const fileFormat = file => String(file.formato || file.url.split('.').pop()).toUpperCase();
+  const fileFormat = file => String(file.formato || file.url.split(/[?#]/)[0].split('.').pop()).toUpperCase();
   function formatPanel(label,extensions,files,pdf){
-    const rows=files.map(file=>`<li class="format-file"><div class="format-file-title"><strong>${esc(file.titulo)}</strong>${pdf?'':`<span class="format-file-ext">.${esc(fileFormat(file).toLowerCase())}</span>`}</div><div class="pdf-actions">${pdf?`<a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF</a>`:''}<a href="${esc(file.url)}" download>Baixar ${label}</a></div></li>`).join('');
-    return `<section class="format-panel ${pdf?'format-pdf':'format-word'}"><div class="format-heading"><h3>${label}</h3><span class="format-extensions">${extensions}</span></div>${rows?`<ul class="format-files">${rows}</ul>`:'<p class="format-empty">Nenhum arquivo disponível.</p>'}</section>`;
+    const rows=files.map(file=>`<li class="format-file"><div class="format-file-title"><strong>${esc(file.titulo)}</strong>${pdf?'':`<span class="format-file-ext">.${esc(fileFormat(file).toLowerCase())}</span>`}</div><div class="pdf-actions">${pdf?`<a href="${esc(file.url)}" target="_blank" rel="noopener" aria-label="Abrir PDF: ${esc(file.titulo)}">Abrir PDF</a>`:''}<a href="${esc(file.url)}" download aria-label="Baixar ${label}: ${esc(file.titulo)}${pdf?'':' (.'+esc(fileFormat(file).toLowerCase())+')'}">Baixar ${label}</a></div></li>`).join('');
+    return `<section class="format-panel ${pdf?'format-pdf':'format-word'}"><div class="format-heading"><h3>${label}</h3><span class="format-extensions">${extensions}</span></div>${rows?`<ul class="format-files">${rows}</ul>`:`<p class="format-empty">${fileIndex?'Nenhum arquivo disponível.':'Não foi possível carregar os arquivos. Atualize a página.'}</p>`}</section>`;
   }
   function panel(type,files){
     const pdfFiles=files.filter(file=>fileFormat(file)==='PDF');
@@ -81,18 +88,24 @@ const fileFormat = file => String(file.formato || file.url.split('.').pop()).toU
     return `<section class="download-panel"><div class="material-heading">${TopicArt.svg('material-'+type.id,'material-icon')}<div><h2>${esc(type.title)}</h2><p class="panel-desc">${esc(type.desc)}</p></div></div><div class="format-grid">${formatPanel('PDF','.pdf',pdfFiles,true)}${formatPanel('Word','.docx / .doc',wordFiles,false)}</div></section>`;
   }
   const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`,false,top[0])}<div class="downloads materials-grid">${MATERIAL_TYPES.map(type=>panel(type,typeFiles(ano.id,mat.id,top[0],type.id))).join('')}</div><a class="back-link" href="${url(ano.id,mat.id)}">Voltar para ${esc(mat.titulo)}</a>`;
+  const searchAliases = {
+    'movimento-uniforme':'MU MRU movimento retilíneo uniforme',
+    'movimento-uniformemente-variado':'MUV MRUV movimento retilíneo uniformemente variado'
+  };
   function search(q){
     const words=normalize(q).trim().split(/\s+/).filter(Boolean);
     const matches=[];
     for(const ano of CATALOGO)for(const mat of ano.materias)for(const top of mat.conteudos){
-      const fileTitles=MATERIAL_TYPES.flatMap(type=>typeFiles(ano.id,mat.id,top[0],type.id).map(f=>f.titulo));
-      const haystack=normalize([ano.titulo,mat.titulo,top[1],...fileTitles].join(' '));
-      if(words.length&&words.every(w=>haystack.includes(w)))matches.push(topicLink(ano,mat,top,`${ano.titulo} · ${mat.titulo} · ${formatCount(topicCount(ano,mat,top),'arquivo','arquivos')}`));
+      const fileTitles=MATERIAL_TYPES.flatMap(type=>typeFiles(ano.id,mat.id,top[0],type.id).map(f=>[f.titulo,type.title,fileFormat(f),fileFormat(f)==='PDF'?'PDF':'Word'].join(' ')));
+      const haystack=normalize([ano.titulo,mat.titulo,top[1],searchAliases[top[0]]||'',...fileTitles].join(' '));
+      const terms=haystack.split(' ');
+      if(words.length&&words.every(w=>['mu','muv','mru','mruv','pdf','doc','docx','word'].includes(w)?terms.includes(w):haystack.includes(w)))matches.push(topicLink(ano,mat,top,`${ano.titulo} · ${mat.titulo} · ${countFilesLabel(topicCount(ano,mat,top))}`));
     }
     return `${crumb([['Pesquisa','#/busca']])}<div class="page-head"><div><h1>Pesquisar conteúdos</h1><p>Encontre materiais por ano, matéria, assunto ou nome do arquivo.</p></div></div>${searchForm(q,true)}${q?`<p class="results-label">${formatCount(matches.length,'resultado encontrado','resultados encontrados')} para “${esc(q)}”</p><div class="list">${matches.join('')||'<p class="empty">Nenhum conteúdo corresponde à pesquisa. Tente outras palavras.</p>'}</div>`:''}`;
   }
   const notFound = () => `<section class="not-found"><h1>Página não encontrada</h1><p>Confira o endereço ou escolha um ano na página inicial.</p><a class="back-link" href="#/">Voltar ao início</a></section>`;
-  function render(){
+  let focusSearch=false;
+  function render(focusHeading=false){
     const hash=location.hash.replace(/^#\/?/,'');
     let [rawPath, rawQuery='']=hash.split('?');
     let parts;
@@ -103,7 +116,7 @@ const fileFormat = file => String(file.formato || file.url.split('.').pop()).toU
     const top=mat?.conteudos.find(t=>t[0]===topicId);
     let content,title,nav=ano?.id||'inicio';
     if(!anoId){ content=home();title='Ensino Médio';}
-    else if(anoId==='busca'){content=search(new URLSearchParams(rawQuery).get('q')||'');title='Pesquisar';nav='';}
+    else if(anoId==='busca'&&parts.length===1){content=search(new URLSearchParams(rawQuery).get('q')||'');title='Pesquisar';nav='';}
     else if(ano&&!matId){content=year(ano);title=ano.titulo;}
     else if(mat&&!topicId){content=matter(ano,mat);title=mat.titulo;}
     else if(top&&parts.length===3){content=topic(ano,mat,top);title=top[1];}
@@ -113,10 +126,12 @@ const fileFormat = file => String(file.formato || file.url.split('.').pop()).toU
     document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     page.querySelectorAll('form[role="search"]').forEach(f=>f.addEventListener('submit',event=>{event.preventDefault();const value=new FormData(f).get('busca').trim();if(value)location.hash=`#/busca?q=${encodeURIComponent(value)}`;}));
     window.scrollTo(0,0);
+    if(focusSearch){focusSearch=false;page.querySelector('input[type="search"]')?.focus();}
+    else if(focusHeading){const heading=page.querySelector('h1');heading?.setAttribute('tabindex','-1');heading?.focus({preventScroll:true});}
   }
-  document.getElementById('search-toggle').addEventListener('click',()=>{if(page.querySelector('input[type="search"]'))page.querySelector('input[type="search"]').focus();else{location.hash='#/busca';setTimeout(()=>page.querySelector('input[type="search"]')?.focus(),0);}});
+  document.getElementById('search-toggle').addEventListener('click',()=>{const input=page.querySelector('input[type="search"]');if(input)input.focus();else{focusSearch=true;location.hash='#/busca';}});
   document.getElementById('skip-link')?.addEventListener('click',event=>{event.preventDefault();document.getElementById('principal').focus();});
-  window.addEventListener('hashchange',render);render();
+  window.addEventListener('hashchange',()=>render(true));render();
 })();
 
 

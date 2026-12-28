@@ -15,7 +15,7 @@ A organização inicial é uma sugestão editável, não uma grade curricular of
 1. Abra a pasta `materiais` e selecione o ano, a matéria e o conteúdo desejados.
 2. Escolha uma das cinco pastas: `conteudo` (apostilas e resumos), `exercicios` (listas de questões), `planos-de-aula`, `testes` ou `avaliacoes`.
 3. Adicione o arquivo PDF ou Word com um nome reconhecível, como `Resumo - Movimento Uniforme.pdf` ou `Resumo - Movimento Uniforme.docx`. É possível disponibilizar os dois formatos na mesma pasta.
-4. Faça o commit/push na branch `main`. A automação atualiza o índice e publica o portal; não é necessário editar os links manualmente.
+4. Faça o commit/push na branch `main`. A automação atualiza o índice e publica o portal; não é necessário editar os links manualmente. Se o material ainda não aparecer, confira se a publicação terminou em Actions. O índice e os links dos arquivos recebem uma versão nova quando os materiais são alterados, inclusive quando um arquivo é substituído sem mudar de nome.
 
 Exemplos:
 
@@ -28,7 +28,7 @@ materiais/1-ano/cinematica/movimento-uniforme/testes/Teste.pdf
 materiais/1-ano/cinematica/movimento-uniforme/avaliacoes/Avaliacao.pdf
 ```
 
-Os nomes de arquivos aparecem no portal sem a extensão, com a identificação PDF, DOCX ou DOC. PDFs podem ser abertos no navegador e baixados; documentos Word podem ser baixados para abrir em um editor compatível. Use apenas materiais que você tem autorização para publicar, pois o site e todos os arquivos serão públicos.
+Os nomes de arquivos aparecem no portal sem a extensão, nas áreas separadas PDF e Word (DOCX ou DOC). Arquivos temporários do Word, ocultos e vazios são ignorados. PDFs podem ser abertos no navegador e baixados; documentos Word podem ser baixados para abrir em um editor compatível. Use apenas materiais que você tem autorização para publicar, pois o site e todos os arquivos serão públicos.
 
 ## Como alterar anos, matérias e conteúdos
 

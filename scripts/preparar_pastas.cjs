@@ -1,4 +1,4 @@
-// Cria as cinco pastas de PDF para cada conteúdo previsto no catalogo.js.
+// Cria as cinco pastas de materiais PDF e Word para cada conteúdo previsto no catalogo.js.
 // Uso: node scripts/preparar_pastas.cjs
 const fs = require('node:fs');
 const path = require('node:path');
