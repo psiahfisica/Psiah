@@ -302,3 +302,163 @@ body{
   .material-heading h2{font-size:1.12rem}
 }
 @media(max-width:350px){.year-card .physics-card-main{grid-template-columns:60px minmax(0,1fr)}.topic{grid-template-columns:46px minmax(0,1fr) auto;gap:8px}.topic-list-art{width:46px;height:40px}}
+
+
+/* Acabamento final: hierarquia visual, alinhamento e leitura confortável.
+   As cores, imagens oficiais e a organização didática permanecem inalteradas. */
+:root{
+  --panel-edge:#bd8a7c;
+  --panel-surface:#0c0b0b;
+  --panel-title:#fff8f4;
+  --panel-copy:#e6d4cd;
+  --panel-shadow:0 4px 15px rgba(68,34,28,.13);
+  --action:#f0c1b2;
+}
+.main{padding-bottom:clamp(48px,5.4vw,82px)}
+.topbar{border-bottom-color:#b98577;box-shadow:0 2px 9px #37221e12}
+.top-nav a{border-radius:8px;font-weight:600}
+.top-nav a[aria-current=page]{
+  background:linear-gradient(145deg,#f3cabc 0%,#dfaa99 46%,#efc1b1 78%,#f7d9cd 100%);
+  border-color:#e4b0a0;box-shadow:inset 0 1px #ffe4da,0 2px 6px #e5a99735;
+}
+.search-toggle{border-color:#b98577}
+.search-toggle:hover{background:#251f1d;border-color:#edb8aa}
+.psiah-hero,.hero.psiah-hero{border-color:#cb988a;box-shadow:0 10px 26px #8753451f}
+.hero h1{letter-spacing:-.037em;text-wrap:balance}
+.hero-signature{display:inline-block;white-space:nowrap}
+.hero p{color:#ead8d0;line-height:1.69}
+.psiah-hero .search-form{border-color:#c58f81;min-height:60px;background:#121111}
+.search-form button{border-radius:7px;letter-spacing:.01em;box-shadow:inset 0 1px #ffe5d8}
+.section-heading{
+  margin-top:32px;margin-bottom:18px;
+  gap:12px;
+}
+.section-heading h2{font-size:clamp(1.68rem,2.4vw,2.08rem);line-height:1.17}
+.section-heading p{color:#58423b;max-width:720px;line-height:1.55}
+.year-grid,.subject-grid{gap:clamp(15px,1.55vw,23px);align-items:stretch}
+.year-card,.subject-card,.topic,.download-panel,.page-head{
+  background:linear-gradient(155deg,#080808 0%,#100e0e 100%);
+  border:1px solid var(--panel-edge);
+  border-radius:15px;
+  box-shadow:var(--panel-shadow);
+}
+.year-card{min-height:183px;padding:22px 23px 18px}
+.year-card:before{height:2px;background:linear-gradient(90deg,#b77e70,#f5c8ba,#af7063)}
+.subject-card{min-height:175px;padding:21px 22px 18px}
+.year-card:hover,.subject-card:hover,.topic:hover{
+  background:linear-gradient(155deg,#131111,#1a1615);
+  border-color:#e6af9d;box-shadow:0 7px 21px #643b312e;
+  transform:translateY(-2px);
+}
+.physics-card-main{align-items:center}
+.physics-card-art{
+  padding:4px;border:1px solid #b9857736;border-radius:10px;
+  background:radial-gradient(ellipse at 50% 45%,#26201e 0%,#141212 65%,#100e0e 100%);
+  filter:none;
+}
+.physics-card-copy h3{font-size:clamp(1.08rem,1.45vw,1.23rem);color:var(--panel-title);letter-spacing:-.016em}
+.physics-card-copy p{font-size:.93rem;line-height:1.56;color:var(--panel-copy)}
+.subject-card .physics-card-copy h3{font-size:1.17rem}
+.year-card .card-foot,.subject-card .card-foot{
+  margin-top:16px;padding-top:12px;border-color:#b9857745;
+  color:#e7c4b9;flex-wrap:wrap;row-gap:8px;font-size:.81rem;
+}
+.card-access{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:31px;padding:5px 11px;border:1px solid #b78172;
+  border-radius:6px;background:#1c1716;color:#f5cabc;
+  font-size:.8rem;font-weight:650;line-height:1.28;
+}
+.year-card:hover .card-access,.subject-card:hover .card-access,.topic:hover .card-access,
+.year-card:focus-visible .card-access,.subject-card:focus-visible .card-access,.topic:focus-visible .card-access{
+  background:#edbdae;color:#211615;border-color:#f4cec2;
+}
+.breadcrumbs{
+  width:fit-content;max-width:100%;margin:1px 0 21px;
+  padding:10px 14px;gap:8px;background:#fff9f3ed;
+  color:#754d41;border:1px solid #d4a89a70;border-radius:9px;
+  box-shadow:0 2px 7px #86594b0c;
+}
+.breadcrumbs [aria-current]{overflow-wrap:anywhere;min-width:0;color:#2b1c18}
+.page-head{
+  padding:27px 31px;gap:20px;min-height:115px;
+  border-left:3px solid #dca899;
+}
+.page-head h1{line-height:1.16}
+.page-head>svg.physics-card-art,.page-head .topic-head-art{
+  width:clamp(72px,7.5vw,103px);max-height:86px;flex:none;
+}
+.page-head .topic-head-art{padding:5px;background:#171313;border:1px solid #b9857744;border-radius:10px}
+.page-head p{color:#e3cec5;margin-top:10px}
+.list{gap:12px}
+.topic{grid-template-columns:80px minmax(0,1fr) auto;gap:16px;padding:13px 20px;min-height:94px}
+.topic-list-art{
+  width:80px;height:64px;padding:4px;border-radius:9px;background:#171414;
+  border-color:#b9857745;
+}
+.topic-text h3{font-size:1.1rem;line-height:1.32;color:var(--panel-title)}
+.topic-text p{color:#d9c0b5;font-size:.85rem;margin-top:5px}
+.topic-access{min-width:76px;margin-right:0}
+.materials-grid{gap:17px;margin-top:22px}
+.materials-grid>.download-panel{padding:22px}
+.material-heading{gap:12px;align-items:center;margin-bottom:18px;min-height:69px}
+.material-heading .material-icon{width:52px;height:44px;padding:3px;border-radius:8px;background:#171313;border:1px solid #b9857744}
+.material-heading h2{line-height:1.22;font-size:1.17rem}
+.material-heading p{font-size:.88rem;color:#dfc9bf}
+.materials-grid .empty{background:#171414;border-color:#b9857740;min-height:48px;color:#ead7ce}
+.back-link{color:#784b3f;border-bottom-color:#bc887a;line-height:1.4}
+.footer-brand span{letter-spacing:.02em}
+@media(min-width:851px){
+  .psiah-hero,.hero.psiah-hero{
+    padding:clamp(32px,3.1vw,51px);
+    min-height:clamp(435px,34vw,550px);gap:clamp(24px,3.4vw,52px);
+  }
+  .hero h1{font-size:clamp(2.45rem,3.95vw,4.1rem);text-wrap:initial}
+  .mascot-art .mascot{max-height:470px}
+}
+@media(min-width:851px) and (max-width:1150px){
+  .year-grid,.subject-grid{gap:13px}
+  .year-card,.subject-card{padding:17px 15px 15px}
+  .physics-card-art{padding:3px}
+  .physics-card-copy h3,.subject-card .physics-card-copy h3{font-size:1.03rem}
+  .physics-card-copy p{font-size:.87rem}
+  .card-access{font-size:.77rem;padding:5px 8px}
+}
+@media(max-width:850px){
+  .breadcrumbs{padding:9px 11px;gap:7px}
+  .year-card,.subject-card{padding:18px 17px 15px}
+  .page-head{padding:22px 23px;gap:15px}
+  .topic{grid-template-columns:72px minmax(0,1fr) auto;padding:12px 15px;gap:12px}
+  .topic-list-art{width:72px;height:58px;padding:3px}
+}
+@media(max-width:600px){
+  .section-heading{margin-top:25px;margin-bottom:14px}
+  .hero h1{text-wrap:initial}
+  .psiah-hero .search-form{min-height:52px}
+  .year-card,.subject-card{min-height:0;padding:16px 16px 14px}
+  .physics-card-copy h3,.subject-card .physics-card-copy h3{font-size:1.08rem}
+  .physics-card-copy p{font-size:.88rem}
+  .card-access{font-size:.76rem;padding:5px 8px}
+  .breadcrumbs{font-size:.79rem;padding:8px 10px;gap:6px}
+  .page-head{padding:18px 16px;gap:12px;min-height:0}
+  .page-head>svg.physics-card-art,.page-head .topic-head-art{width:62px;max-height:57px}
+  .page-head h1{font-size:clamp(1.4rem,6vw,1.85rem)}
+  .topic{grid-template-columns:63px minmax(0,1fr) auto;min-height:80px;padding:10px 12px;gap:10px}
+  .topic-list-art{width:63px;height:51px;padding:2px}
+  .topic-text h3{font-size:.99rem}.topic-text p{font-size:.79rem}
+  .topic-access{min-width:0;font-size:.73rem;padding:5px 7px}
+  .materials-grid>.download-panel{padding:17px}
+  .material-heading{min-height:0;gap:10px;margin-bottom:14px}
+  .material-heading .material-icon{width:45px;height:39px}
+  .material-heading h2{font-size:1.09rem}
+}
+@media(max-width:350px){
+  .topic{grid-template-columns:51px minmax(0,1fr) auto;gap:8px;padding:9px}
+  .topic-list-art{width:51px;height:42px}
+  .topic-access{padding:5px;font-size:.71rem}
+  .physics-card-copy h3,.subject-card .physics-card-copy h3{font-size:1.03rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .year-card:hover,.subject-card:hover,.topic:hover{transform:none}
+}
