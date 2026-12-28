@@ -1,6 +1,6 @@
 # Psiah Física — Ensino Médio
 
-Portal estático da Psiah para publicar materiais didáticos em PDF, organizado por **ano → matéria → conteúdo**. Cada conteúdo possui cinco áreas de PDF: conteúdo teórico, listas de exercícios, planos de aula, testes e avaliações. A identidade visual usa a logomarca e a mascote oficiais fornecidas pela responsável pelo projeto, com preto e rose gold.
+Portal estático da Psiah para publicar materiais didáticos em PDF (.pdf) e Word (.docx, .doc), organizado por **ano → matéria → conteúdo**. Cada conteúdo possui cinco áreas de materiais: conteúdo teórico, listas de exercícios, planos de aula, testes e avaliações. A identidade visual usa a logomarca e a mascote oficiais fornecidas pela responsável pelo projeto, com preto e rose gold.
 
 ## Navegação
 
@@ -10,32 +10,33 @@ Portal estático da Psiah para publicar materiais didáticos em PDF, organizado 
 
 A organização inicial é uma sugestão editável, não uma grade curricular oficial. Pode ser ajustada em `catalogo.js`.
 
-## Como adicionar um PDF
+## Como adicionar um PDF ou Word
 
 1. Abra a pasta `materiais` e selecione o ano, a matéria e o conteúdo desejados.
 2. Escolha uma das cinco pastas: `conteudo` (apostilas e resumos), `exercicios` (listas de questões), `planos-de-aula`, `testes` ou `avaliacoes`.
-3. Adicione o PDF com um nome reconhecível, como `Resumo - Movimento Uniforme.pdf`.
+3. Adicione o arquivo PDF ou Word com um nome reconhecível, como `Resumo - Movimento Uniforme.pdf` ou `Resumo - Movimento Uniforme.docx`. É possível disponibilizar os dois formatos na mesma pasta.
 4. Faça o commit/push na branch `main`. A automação atualiza o índice e publica o portal; não é necessário editar os links manualmente.
 
 Exemplos:
 
 ```
 materiais/1-ano/cinematica/movimento-uniforme/conteudo/Resumo - Movimento Uniforme.pdf
+materiais/1-ano/cinematica/movimento-uniforme/conteudo/Resumo - Movimento Uniforme.docx
 materiais/1-ano/cinematica/movimento-uniforme/exercicios/Lista 01 - Movimento Uniforme.pdf
 materiais/1-ano/cinematica/movimento-uniforme/planos-de-aula/Plano de Aula.pdf
 materiais/1-ano/cinematica/movimento-uniforme/testes/Teste.pdf
 materiais/1-ano/cinematica/movimento-uniforme/avaliacoes/Avaliacao.pdf
 ```
 
-Os nomes de arquivos aparecem no portal sem a extensão `.pdf`. Use apenas materiais que você tem autorização para publicar, pois o site e seus PDFs serão públicos.
+Os nomes de arquivos aparecem no portal sem a extensão, com a identificação PDF, DOCX ou DOC. PDFs podem ser abertos no navegador e baixados; documentos Word podem ser baixados para abrir em um editor compatível. Use apenas materiais que você tem autorização para publicar, pois o site e todos os arquivos serão públicos.
 
 ## Como alterar anos, matérias e conteúdos
 
-Edite `catalogo.js`. Mantenha cada `id` único dentro do ano ou da matéria correspondente, sem acentos, espaços ou barras. Cada conteúdo é representado por `[id, título]`. O ID corresponde exatamente à pasta dos PDFs. Depois de editar o catálogo, execute `node scripts/preparar_pastas.cjs` para criar as novas pastas. Se alterar um ID já utilizado, mova os PDFs existentes para o novo caminho.
+Edite `catalogo.js`. Mantenha cada `id` único dentro do ano ou da matéria correspondente, sem acentos, espaços ou barras. Cada conteúdo é representado por `[id, título]`. O ID corresponde exatamente à pasta dos materiais. Depois de editar o catálogo, execute `node scripts/preparar_pastas.cjs` para criar as novas pastas. Se alterar um ID já utilizado, mova os arquivos existentes para o novo caminho.
 
 ## Prévia local
 
-Abra `index.html` em seu navegador. Para atualizar os arquivos disponíveis localmente depois de colocar/remover PDFs, execute `python scripts/gerar_indice.py` ou `python3 scripts/gerar_indice.py`.
+Abra `index.html` em seu navegador. Para atualizar os arquivos disponíveis localmente depois de colocar/remover materiais, execute `python scripts/gerar_indice.py` ou `python3 scripts/gerar_indice.py`.
 
 ## Publicar no GitHub Pages
 
