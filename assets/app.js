@@ -7,9 +7,9 @@
   const url = (...ids) => '#/' + ids.map(encodeURIComponent).join('/');
   const typeFiles = (ano,mat,top,tipo) => ARQUIVOS[`${ano}/${mat}/${top}/${tipo}`] || [];
   const MATERIAL_TYPES = [
-    {id:'conteudo',title:'Conteúdo teórico',desc:'Apostilas, resumos e materiais de estudo.'},
-    {id:'exercicios',title:'Listas de exercícios',desc:'Questões para praticar e consolidar os conceitos.'},
+    {id:'conteudo',title:'Conteúdos teóricos',desc:'Apostilas, resumos e materiais de estudo.'},
     {id:'planos-de-aula',title:'Planos de aula',desc:'Roteiros, objetivos e propostas de atividades.'},
+    {id:'exercicios',title:'Listas de exercícios',desc:'Questões para praticar e consolidar os conceitos.'},
     {id:'testes',title:'Testes',desc:'Testes de aprendizagem e revisão.'},
     {id:'avaliacoes',title:'Avaliações',desc:'Instrumentos de avaliação e verificação da aprendizagem.'}
   ];
@@ -70,8 +70,15 @@
   const year = ano => `${crumb([[ano.titulo,url(ano.id)]])}${head(ano,`${ano.titulo} do Ensino Médio`,ano.descricao,true)}${section('Matérias','Selecione uma matéria para acessar os conteúdos.')}<div class="subject-grid">${ano.materias.map(mat=>`<a href="${url(ano.id,mat.id)}" class="subject-card ${yearClass(ano)}"><div class="physics-card-main">${physicsIcon(mat.id)}<div class="physics-card-copy"><h3>${esc(mat.titulo)}</h3><p>${esc(mat.descricao)}</p></div></div><div class="card-foot"><span>${formatCount(mat.conteudos.length,'conteúdo','conteúdos')} · ${formatCount(matterCount(ano,mat),'arquivo','arquivos')}</span><span class="card-access">Ver conteúdos</span></div></a>`).join('')}</div>`;
   const topicLink = (ano,mat,top,desc) => `<a class="topic ${yearClass(ano)}" href="${url(ano.id,mat.id,top[0])}">${TopicArt.svg(top[0],'topic-list-art')}<div class="topic-text"><h3>${esc(top[1])}</h3><p>${esc(desc || formatCount(topicCount(ano,mat,top),'arquivo disponível','arquivos disponíveis'))}</p></div><span class="card-access topic-access">Acessar</span></a>`;
   const matter = (ano,mat) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)]])}${head(ano,mat.titulo,mat.descricao,false,'',mat.id)}${section('Conteúdos','Escolha o assunto que deseja estudar.')}<div class="list">${mat.conteudos.map(t=>topicLink(ano,mat,t)).join('')}</div><a class="back-link" href="${url(ano.id)}">Voltar para o ${esc(ano.titulo)}</a>`;
+const fileFormat = file => String(file.formato || file.url.split('.').pop()).toUpperCase();
+  function formatPanel(label,extensions,files,pdf){
+    const rows=files.map(file=>`<li class="format-file"><div class="format-file-title"><strong>${esc(file.titulo)}</strong>${pdf?'':`<span class="format-file-ext">.${esc(fileFormat(file).toLowerCase())}</span>`}</div><div class="pdf-actions">${pdf?`<a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF</a>`:''}<a href="${esc(file.url)}" download>Baixar ${label}</a></div></li>`).join('');
+    return `<section class="format-panel ${pdf?'format-pdf':'format-word'}"><div class="format-heading"><h3>${label}</h3><span class="format-extensions">${extensions}</span></div>${rows?`<ul class="format-files">${rows}</ul>`:'<p class="format-empty">Nenhum arquivo disponível.</p>'}</section>`;
+  }
   function panel(type,files){
-    return `<section class="download-panel"><div class="material-heading">${TopicArt.svg('material-'+type.id,'material-icon')}<div><h2>${esc(type.title)}</h2><p class="panel-desc">${esc(type.desc)}</p></div></div>${files.length?files.map(file=>{const formato=String(file.formato || file.url.split(".").pop()).toUpperCase();const pdf=formato==="PDF";const nome=pdf?"PDF":"Word";return `<div class="pdf-item"><span class="pdf-badge">${esc(formato)}</span><div class="pdf-details"><strong>${esc(file.titulo)}</strong><div class="pdf-actions">${pdf?`<a href="${esc(file.url)}" target="_blank" rel="noopener">Abrir PDF</a>`:""}<a href="${esc(file.url)}" download>Baixar ${nome}</a></div></div></div>`;}).join(''):'<p class="empty">Nenhum material disponível neste momento.</p>'}</section>`;
+    const pdfFiles=files.filter(file=>fileFormat(file)==='PDF');
+    const wordFiles=files.filter(file=>['DOCX','DOC'].includes(fileFormat(file)));
+    return `<section class="download-panel"><div class="material-heading">${TopicArt.svg('material-'+type.id,'material-icon')}<div><h2>${esc(type.title)}</h2><p class="panel-desc">${esc(type.desc)}</p></div></div><div class="format-grid">${formatPanel('PDF','.pdf',pdfFiles,true)}${formatPanel('Word','.docx / .doc',wordFiles,false)}</div></section>`;
   }
   const topic = (ano,mat,top) => `${crumb([[ano.titulo,url(ano.id)],[mat.titulo,url(ano.id,mat.id)],[top[1],url(ano.id,mat.id,top[0])]])}${head(ano,top[1],`${ano.titulo} · ${mat.titulo}`,false,top[0])}<div class="downloads materials-grid">${MATERIAL_TYPES.map(type=>panel(type,typeFiles(ano.id,mat.id,top[0],type.id))).join('')}</div><a class="back-link" href="${url(ano.id,mat.id)}">Voltar para ${esc(mat.titulo)}</a>`;
   function search(q){
