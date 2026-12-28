@@ -41,7 +41,7 @@ const TopicArt = (() => {
   const map={
     'grandezas-e-unidades':rect(8,36,64,14,'ochre',true,2)+path('M15 36v6m9-6v9m9-9v6m9-6v9m9-9v6m9-6v9m9-9v6','ochre',1.7)+text(40,26,'SI','blue',18),
     'notacao-cientifica':text(30,30,'3 × 10','ochre',18)+text(63,18,'8','blue',12)+path('M10 44H70','slate')+circle(16,44,3,'rose')+circle(40,44,3,'teal')+circle(65,44,3,'ochre'),
-    'vetores':rect(5,18,32,26,'blue',true,4)+text(21,34,'5 kg','ink',11)+dash('M40 9V55','slate')+circle(47,45,2.6,'rose')+arrow(47,45,72,15,'ochre')+text(61,58,'10 N','ochre',11),
+    'vetores':rect(2.5,20,28,24,'blue',true,4)+text(16.5,35,'5 kg','ink',10)+dash('M33 7V57','slate')+path('M36 46H67M67 46V14','slate',1.7,'stroke-dasharray="3 2.5"')+path('M62 42.8 67 46 62 49.2M63.8 19 67 14 70.2 19','slate',1.8)+path('M36 46 67 14','blue',2.5,'stroke-dasharray="4 2.5"')+path('M61.2 15.6 67 14 65.4 19.8Z','blue',1.5,'fill="#87cbe6"')+path('M46 46A10 10 0 0 0 42.96 38.82','rose',1.5)+text(48,23,'F','blue',10)+text(53,58,'F<tspan baseline-shift="sub" font-size="6.5">x</tspan>','ink',9)+text(74,32,'F<tspan baseline-shift="sub" font-size="6.5">y</tspan>','ink',9)+text(48,43,'θ','rose',8),
     'graficos':axes()+path('M12 49 24 34 36 40 48 19 65 12','teal',2.7)+circle(24,34,2.5,'ochre')+circle(48,19,2.5,'ochre'),
     'conceitos-iniciais':dash('M7 48Q25 5 42 35T72 15','blue')+circle(8,48,4,'rose')+circle(72,15,4,'teal')+arrow(11,48,68,17,'ochre'),
     'velocidade-media':ground()+circle(13,43,4.5,'blue')+circle(27,43,4.5,'blue')+circle(51,43,4.5,'blue')+circle(72,43,4.5,'blue')+arrow(13,28,27,28,'ochre')+arrow(27,19,51,19,'teal')+clock(67,14,9,'rose'),
